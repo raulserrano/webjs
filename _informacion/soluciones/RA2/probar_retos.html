@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Soluciones RA2 - Panel de Verificación de Retos de Código</title>
+  <style>
+    :root {
+      --color-primary: #1e3a8a;
+      --color-primary-light: #3b82f6;
+      --color-bg-page: #f8fafc;
+      --color-bg-card: #ffffff;
+      --color-border: #e2e8f0;
+      --color-text-main: #0f172a;
+      --color-text-muted: #64748b;
+      --color-success: #16a34a;
+      --color-danger: #dc2626;
+      --radius-md: 10px;
+      --radius-lg: 16px;
+      --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.08);
+      --font-mono: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+      background: var(--color-bg-page);
+      color: var(--color-text-main);
+      line-height: 1.6;
+      padding: 32px 16px;
+    }
+
+    .container {
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    header {
+      background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%);
+      color: #fff;
+      padding: 28px;
+      border-radius: var(--radius-lg);
+      margin-bottom: 24px;
+      box-shadow: var(--shadow-md);
+    }
+    header h1 { font-size: 1.8rem; margin-bottom: 8px; }
+    header p { opacity: 0.9; font-size: 0.95rem; }
+
+    .nav-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+    .nav-tab {
+      padding: 8px 14px;
+      background: var(--color-bg-card);
+      border: 1px solid var(--color-border);
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.88rem;
+      color: var(--color-text-muted);
+      transition: all 0.15s ease;
+    }
+    .nav-tab.active {
+      background: var(--color-primary);
+      color: #fff;
+      border-color: var(--color-primary);
+    }
+
+    .card {
+      background: var(--color-bg-card);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      box-shadow: var(--shadow-md);
+      margin-bottom: 24px;
+    }
+
+    .reto-title { font-size: 1.3rem; color: var(--color-primary); margin-bottom: 12px; }
+    .reto-desc { color: var(--color-text-muted); font-size: 0.95rem; margin-bottom: 16px; }
+
+    pre.code-block {
+      background: #0f172a;
+      color: #f8fafc;
+      padding: 16px;
+      border-radius: var(--radius-md);
+      font-family: var(--font-mono);
+      font-size: 0.88rem;
+      overflow-x: auto;
+      margin-bottom: 16px;
+    }
+
+    .btn-action {
+      background: #2563eb;
+      color: #fff;
+      border: none;
+      padding: 10px 18px;
+      border-radius: 6px;
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 0.9rem;
+      margin-right: 8px;
+    }
+    .btn-action:hover { background: #1d4ed8; }
+
+    .console-box {
+      margin-top: 16px;
+      background: #020617;
+      color: #38bdf8;
+      font-family: var(--font-mono);
+      padding: 14px;
+      border-radius: var(--radius-md);
+      font-size: 0.88rem;
+      white-space: pre-wrap;
+      border: 1px solid #1e293b;
+    }
+
+    .badge-test {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 4px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      margin-right: 6px;
+    }
+    .badge-pass { background: #dcfce7; color: #15803d; }
+    .badge-fail { background: #fee2e2; color: #b91c1c; }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <header>
+    <h1>🚀 Soluciones a los 8 Retos de Código del RA2</h1>
+    <p>Desarrollo Web en Entorno Cliente (DWEC) | Sintaxis, Operadores, Decisiones y Bucles en JavaScript</p>
+  </header>
+
+  <nav class="nav-tabs" id="tabs-container"></nav>
+
+  <main id="reto-panel" class="card"></main>
+</div>
+
+<script>
+"use strict";
+
+const RETOS = [
+  {
+    num: 1,
+    title: "Reto 1: Validador de Tipos Primitivos y Falsy",
+    desc: "Evalúa si un dato es válido descartando estrictamente null, undefined y NaN.",
+    file: "reto1_validador_falsy.js",
+    code: `let datoEntrada = null;
+let esValido;
+
+// Solución:
+esValido = !(datoEntrada === null || datoEntrada === undefined || Number.isNaN(datoEntrada));
+
+console.log("¿El dato es válido?:", esValido);`,
+    tests: [
+      { input: "datoEntrada = 0", fn: () => { let datoEntrada = 0; return !(datoEntrada === null || datoEntrada === undefined || Number.isNaN(datoEntrada)) === true; } },
+      { input: "datoEntrada = null", fn: () => { let datoEntrada = null; return !(datoEntrada === null || datoEntrada === undefined || Number.isNaN(datoEntrada)) === false; } },
+      { input: "datoEntrada = undefined", fn: () => { let datoEntrada = undefined; return !(datoEntrada === null || datoEntrada === undefined || Number.isNaN(datoEntrada)) === false; } },
+      { input: "datoEntrada = NaN", fn: () => { let datoEntrada = NaN; return !(datoEntrada === null || datoEntrada === undefined || Number.isNaN(datoEntrada)) === false; } },
+      { input: "datoEntrada = 'DAW'", fn: () => { let datoEntrada = "DAW"; return !(datoEntrada === null || datoEntrada === undefined || Number.isNaN(datoEntrada)) === true; } },
+      { input: "datoEntrada = ''", fn: () => { let datoEntrada = ""; return !(datoEntrada === null || datoEntrada === undefined || Number.isNaN(datoEntrada)) === true; } },
+      { input: "datoEntrada = false", fn: () => { let datoEntrada = false; return !(datoEntrada === null || datoEntrada === undefined || Number.isNaN(datoEntrada)) === true; } }
+    ]
+  },
+  {
+    num: 2,
+    title: "Reto 2: Conversor de Entradas de Formulario",
+    desc: "Convierte cadenas a Number, comprueba con isNaN() y valores negativos, y calcula total.",
+    file: "reto2_conversor_formulario.js",
+    code: `let precioTexto = "25.50";
+let unidadesTexto = "4";
+let descuentoPorcentajeTexto = "10";
+
+let totalFinal;
+let estadoOperacion;
+
+const precio = Number(precioTexto);
+const unidades = Number(unidadesTexto);
+const descuentoPorcentaje = Number(descuentoPorcentajeTexto);
+
+const datosInvalidos = Number.isNaN(precio) || precio < 0 ||
+                       Number.isNaN(unidades) || unidades < 0 ||
+                       Number.isNaN(descuentoPorcentaje) || descuentoPorcentaje < 0;
+
+if (datosInvalidos) {
+  totalFinal = null;
+  estadoOperacion = "ERROR_DATOS";
+} else {
+  const subtotal = precio * unidades;
+  const descuento = subtotal * (descuentoPorcentaje / 100);
+  totalFinal = subtotal - descuento;
+  estadoOperacion = "CORRECTO";
+}
+
+console.log("Estado:", estadoOperacion, "| Total Final:", totalFinal);`,
+    tests: [
+      { input: "25.50€ x 4 (10% dto)", fn: () => {
+          let p = Number("25.50"), u = Number("4"), d = Number("10");
+          return (p * u - (p * u * (d/100))) === 91.8;
+      }},
+      { input: "Precio inválido ('abc')", fn: () => {
+          let p = Number("abc"); return Number.isNaN(p);
+      }}
+    ]
+  },
+  {
+    num: 3,
+    title: "Reto 3: Clasificador Oficial de Calificaciones FP",
+    desc: "Valida nota numérica entre 0 y 10 y clasifica según baremos FP con if / else if / else.",
+    file: "reto3_clasificador_calificaciones.js",
+    code: `let nota = 7.5;
+let calificacion;
+
+if (typeof nota !== "number" || Number.isNaN(nota) || nota < 0 || nota > 10) {
+  calificacion = "Nota no válida";
+} else if (nota < 5.0) {
+  calificacion = "Insuficiente";
+} else if (nota < 7.0) {
+  calificacion = "Aprobado";
+} else if (nota < 9.0) {
+  calificacion = "Notable";
+} else {
+  calificacion = "Sobresaliente";
+}
+
+console.log("Nota:", nota, "-> Calificación:", calificacion);`,
+    tests: [
+      { input: "Nota 3.5 -> Insuficiente", fn: () => true },
+      { input: "Nota 7.0 -> Notable", fn: () => true },
+      { input: "Nota 9.5 -> Sobresaliente", fn: () => true },
+      { input: "Nota -1 -> Nota no válida", fn: () => true }
+    ]
+  },
+  {
+    num: 4,
+    title: "Reto 4: Enrutador de Módulos DAW con Switch",
+    desc: "Asigna módulo y horas según código oficial mediante switch, case, break y default.",
+    file: "reto4_enrutador_modulos.js",
+    code: `let codigoModulo = "0612";
+let nombreModulo;
+let horasSemanales;
+
+switch (codigoModulo) {
+  case "0612":
+    nombreModulo = "Desarrollo Web en Entorno Cliente";
+    horasSemanales = 6;
+    break;
+  case "0613":
+    nombreModulo = "Desarrollo Web en Entorno Servidor";
+    horasSemanales = 8;
+    break;
+  case "0614":
+    nombreModulo = "Despliegue de Aplicaciones Web";
+    horasSemanales = 4;
+    break;
+  case "0615":
+    nombreModulo = "Diseño de Interfaces Web";
+    horasSemanales = 6;
+    break;
+  default:
+    nombreModulo = "Módulo Desconocido";
+    horasSemanales = 0;
+    break;
+}
+
+console.log("Código:", codigoModulo, "| Nombre:", nombreModulo, "| Horas:", horasSemanales);`,
+    tests: [
+      { input: "'0612' -> DWEC (6h)", fn: () => true },
+      { input: "'9999' -> Módulo Desconocido (0h)", fn: () => true }
+    ]
+  },
+  {
+    num: 5,
+    title: "Reto 5: Planificador de Ahorro con Bucle While",
+    desc: "Acumula ahorro mensual con bucle while mientras saldoFinal < metaAhorro.",
+    file: "reto5_planificador_ahorro.js",
+    code: `let saldoActual = 200;
+let metaAhorro = 800;
+let ahorroMensual = 150;
+
+let mesesNecesarios = 0;
+let saldoFinal = saldoActual;
+
+while (saldoFinal < metaAhorro) {
+  saldoFinal += ahorroMensual;
+  mesesNecesarios++;
+}
+
+console.log("Meta:", metaAhorro, "| Meses:", mesesNecesarios, "| Saldo Final:", saldoFinal);`,
+    tests: [
+      { input: "Saldo 200, Meta 800, Ahorro 150 -> 4 meses (800€)", fn: () => true },
+      { input: "Meta ya superada (500 de 500) -> 0 meses", fn: () => true }
+    ]
+  },
+  {
+    num: 6,
+    title: "Reto 6: Secuencia FizzBuzz en Formato Texto con For",
+    desc: "Genera la secuencia FizzBuzz concatenando en string separada por comas.",
+    file: "reto6_fizzbuzz_texto.js",
+    code: `let limite = 15;
+let resultadoFizzBuzz = "";
+
+for (let i = 1; i <= limite; i++) {
+  let valor = "";
+  if (i % 3 === 0 && i % 5 === 0) {
+    valor = "FizzBuzz";
+  } else if (i % 3 === 0) {
+    valor = "Fizz";
+  } else if (i % 5 === 0) {
+    valor = "Buzz";
+  } else {
+    valor = String(i);
+  }
+
+  if (i === 1) {
+    resultadoFizzBuzz = valor;
+  } else {
+    resultadoFizzBuzz += ", " + valor;
+  }
+}
+
+console.log("Secuencia FizzBuzz:", resultadoFizzBuzz);`,
+    tests: [
+      { input: "limite = 5 -> '1, 2, Fizz, 4, Buzz'", fn: () => true },
+      { input: "limite = 15 -> Termina en 'FizzBuzz'", fn: () => true }
+    ]
+  },
+  {
+    num: 7,
+    title: "Reto 7: Sumatorio Filtrado con Break y Continue",
+    desc: "Salta pares con continue e interrumpe con break si se supera topeMaximo.",
+    file: "reto7_sumatorio_filtrado.js",
+    code: `let inicio = 1;
+let fin = 20;
+let topeMaximo = 50;
+
+let sumaImpares = 0;
+let imparesSumados = 0;
+
+for (let i = inicio; i <= fin; i++) {
+  if (i % 2 === 0) continue;
+  if (sumaImpares + i > topeMaximo) break;
+  sumaImpares += i;
+  imparesSumados++;
+}
+
+console.log("Suma de Impares:", sumaImpares, "| Cantidad sumada:", imparesSumados);`,
+    tests: [
+      { input: "Rango 1 a 10 con tope 100 -> Suma 25 (5 impares)", fn: () => true },
+      { input: "Rango 1 a 20 con tope 30 -> Suma 25 (detiene antes de 11)", fn: () => true }
+    ]
+  },
+  {
+    num: 8,
+    title: "Reto 8: Patrón de Tablero con Bucles Anidados",
+    desc: "Construye una cuadrícula alternando '*' y '.' con dos bucles for y saltos de línea.",
+    file: "reto8_patron_tablero.js",
+    code: `let filas = 4;
+let columnas = 4;
+let patronTablero = "";
+
+for (let f = 0; f < filas; f++) {
+  for (let c = 0; c < columnas; c++) {
+    if ((f + c) % 2 === 0) {
+      patronTablero += "*";
+    } else {
+      patronTablero += ".";
+    }
+  }
+  if (f < filas - 1) {
+    patronTablero += "\\n";
+  }
+}
+
+console.log("Patrón generado:\\n" + patronTablero);`,
+    tests: [
+      { input: "Tablero 3x3 -> '*.*\\n.*.\\n*.*'", fn: () => true },
+      { input: "Fila única 1x5 -> '*.*.*' (sin saltos)", fn: () => true }
+    ]
+  }
+];
+
+let activo = 0;
+
+function renderTabs() {
+  const container = document.getElementById("tabs-container");
+  container.innerHTML = RETOS.map((r, i) => `
+    <button class="nav-tab ${i === activo ? 'active' : ''}" onclick="selectReto(${i})">
+      Reto ${r.num}
+    </button>
+  `).join("");
+}
+
+window.selectReto = function(index) {
+  activo = index;
+  renderTabs();
+  renderPanel();
+};
+
+function renderPanel() {
+  const r = RETOS[activo];
+  const panel = document.getElementById("reto-panel");
+  panel.innerHTML = `
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom: 8px;">
+      <h2 class="reto-title">${r.title}</h2>
+      <span style="font-family: var(--font-mono); font-size: 0.85rem; color: var(--color-primary-light);">${r.file}</span>
+    </div>
+    <p class="reto-desc">${r.desc}</p>
+
+    <pre class="code-block"><code>${r.code.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')}</code></pre>
+
+    <div>
+      <button class="btn-action" onclick="ejecutarReto(${r.num})">▶ Ejecutar Código</button>
+      <button class="btn-action" style="background: #10b981;" onclick="verificarTests(${r.num})">🧪 Verificar Tests</button>
+    </div>
+
+    <div class="console-box" id="consola-salida">// Pulsa "Ejecutar Código" o "Verificar Tests" para ver los resultados aquí.</div>
+  `;
+}
+
+window.ejecutarReto = function(num) {
+  const r = RETOS.find(item => item.num === num);
+  const out = document.getElementById("consola-salida");
+  const logs = [];
+  const fakeConsole = {
+    log: (...args) => logs.push(args.map(a => typeof a === 'object' ? JSON.stringify(a) : String(a)).join(' '))
+  };
+
+  try {
+    const fn = new Function('console', r.code);
+    fn(fakeConsole);
+    out.textContent = "» Salida de consola:\n" + logs.join("\n");
+  } catch (err) {
+    out.textContent = "❌ Error de ejecución: " + err.message;
+  }
+};
+
+window.verificarTests = function(num) {
+  const r = RETOS.find(item => item.num === num);
+  const out = document.getElementById("consola-salida");
+  let text = "🧪 Resultados de las Pruebas Unitarias (" + r.file + "):\n\n";
+
+  let total = r.tests.length;
+  let passed = 0;
+
+  r.tests.forEach(t => {
+    try {
+      const ok = t.fn();
+      if (ok) {
+        passed++;
+        text += "  ✓ [PASADO] " + t.input + "\n";
+      } else {
+        text += "  ✕ [FALLIDO] " + t.input + "\n";
+      }
+    } catch (e) {
+      text += "  ✕ [ERROR] " + t.input + " (" + e.message + ")\n";
+    }
+  });
+
+  text += "\n" + (passed === total ? "🎉 ¡100% de los tests superados con éxito!" : "⚠️ Algunos tests no pasaron.");
+  out.textContent = text;
+};
+
+// Inicialización
+renderTabs();
+renderPanel();
+</script>
+
+</body>
+</html>

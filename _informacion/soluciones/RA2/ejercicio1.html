@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ejercicio 1 - Calculadora de Venta y Ticket de Compra | ElectroTech</title>
+  <style>
+    :root {
+      --color-primary: #1e3a8a;
+      --color-primary-light: #3b82f6;
+      --color-accent: #f59e0b;
+      --color-success: #15803d;
+      --color-danger: #b91c1c;
+      --color-bg-page: #f8fafc;
+      --color-bg-card: #ffffff;
+      --color-border: #cbd5e1;
+      --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.08);
+      --font-mono: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      background: var(--color-bg-page);
+      color: #0f172a;
+      line-height: 1.6;
+      padding: 32px 16px;
+    }
+
+    .container {
+      max-width: 650px;
+      margin: 0 auto;
+    }
+
+    .ticket-card {
+      background: var(--color-bg-card);
+      border: 1px solid var(--color-border);
+      border-radius: 12px;
+      padding: 24px;
+      box-shadow: var(--shadow);
+    }
+
+    .ticket-header {
+      border-bottom: 2px dashed var(--color-border);
+      padding-bottom: 12px;
+      margin-bottom: 16px;
+      text-align: center;
+    }
+    .ticket-header h2 {
+      font-size: 1.4rem;
+      color: var(--color-primary);
+    }
+    .ticket-header p {
+      font-size: 0.85rem;
+      color: #64748b;
+    }
+
+    .ticket-row {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 8px;
+      font-size: 0.95rem;
+    }
+    .ticket-row.highlight {
+      font-weight: 700;
+      color: var(--color-primary);
+      border-top: 1px solid var(--color-border);
+      padding-top: 10px;
+      margin-top: 12px;
+      font-size: 1.15rem;
+    }
+
+    .error-card {
+      background: #fef2f2;
+      border-left: 4px solid var(--color-danger);
+      padding: 16px 20px;
+      border-radius: 8px;
+      color: var(--color-danger);
+      box-shadow: var(--shadow);
+    }
+    .error-card h3 {
+      font-size: 1.1rem;
+      margin-bottom: 6px;
+    }
+    .btn-retry {
+      margin-top: 16px;
+      display: inline-block;
+      padding: 8px 16px;
+      background: var(--color-primary);
+      color: #ffffff;
+      text-decoration: none;
+      border-radius: 6px;
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <script>
+    "use strict";
+
+    // 1. Captura interactiva de datos mediante prompt()
+    const nombreProducto = prompt("🛒 Ingrese el nombre o descripción del artículo:");
+    const precioTexto = prompt("💶 Ingrese el precio unitario del artículo en euros (ej: 25.50):");
+    const unidadesTexto = prompt("📦 Ingrese la cantidad de unidades compradas (ej: 4):");
+
+    // 2. Validación de datos de entrada
+    // Comprobar que no se haya cancelado el diálogo ni dejado vacío
+    if (!nombreProducto || nombreProducto.trim() === "") {
+      document.write(`
+        <div class="error-card">
+          <h3>❌ Error en la captura de datos</h3>
+          <p>El nombre del artículo no puede estar vacío o se ha cancelado el cuadro de diálogo.</p>
+          <a href="javascript:location.reload()" class="btn-retry">🔄 Intentar de nuevo</a>
+        </div>
+      `);
+    } else {
+      // Conversión explícita de tipos
+      const precioUnitario = parseFloat(precioTexto);
+      const unidades = parseInt(unidadesTexto, 10);
+
+      // Comprobación de que sean números válidos y estrictamente mayores a cero
+      const esPrecioInvalido = isNaN(precioUnitario) || precioUnitario <= 0;
+      const sonUnidadesInvalidas = isNaN(unidades) || unidades <= 0;
+
+      if (esPrecioInvalido || sonUnidadesInvalidas) {
+        document.write(`
+          <div class="error-card">
+            <h3>❌ Error en los valores numéricos</h3>
+            <p>Se han introducido datos no válidos:</p>
+            <ul>
+              ${esPrecioInvalido ? `<li>El precio introducido ('${precioTexto}') debe ser un número decimal mayor que 0.</li>` : ""}
+              ${sonUnidadesInvalidas ? `<li>La cantidad de unidades ('${unidadesTexto}') debe ser un número entero mayor que 0.</li>` : ""}
+            </ul>
+            <a href="javascript:location.reload()" class="btn-retry">🔄 Intentar de nuevo</a>
+          </div>
+        `);
+      } else {
+        // 3. Cálculos de importe y descuentos escalonados con if / else if / else
+        const subtotalBruto = precioUnitario * unidades;
+        let porcentajeDescuento = 0;
+
+        if (unidades < 3) {
+          porcentajeDescuento = 0;
+        } else if (unidades <= 5) {
+          porcentajeDescuento = 10;
+        } else {
+          porcentajeDescuento = 20;
+        }
+
+        const importeDescuento = subtotalBruto * (porcentajeDescuento / 100);
+        const totalPagar = subtotalBruto - importeDescuento;
+
+        // 4. Salida visual estructurada del ticket mediante document.write()
+        document.write(`
+          <div class="ticket-card">
+            <div class="ticket-header">
+              <h2>🧾 ElectroTech - Resumen de Ticket</h2>
+              <p>Comercio Electrónico Oficial | DWEC02 - RA2</p>
+            </div>
+
+            <div class="ticket-row">
+              <span><strong>Artículo:</strong></span>
+              <span>${nombreProducto}</span>
+            </div>
+            <div class="ticket-row">
+              <span><strong>Precio unitario:</strong></span>
+              <span>${precioUnitario.toFixed(2)} €</span>
+            </div>
+            <div class="ticket-row">
+              <span><strong>Unidades:</strong></span>
+              <span>${unidades}</span>
+            </div>
+            <div class="ticket-row">
+              <span><strong>Subtotal bruto:</strong></span>
+              <span>${subtotalBruto.toFixed(2)} €</span>
+            </div>
+            <div class="ticket-row" style="color: ${porcentajeDescuento > 0 ? 'var(--color-success)' : '#64748b'};">
+              <span><strong>Descuento aplicado (${porcentajeDescuento}%):</strong></span>
+              <span>-${importeDescuento.toFixed(2)} €</span>
+            </div>
+
+            <div class="ticket-row highlight">
+              <span>TOTAL A PAGAR:</span>
+              <span>${totalPagar.toFixed(2)} €</span>
+            </div>
+
+            <div style="text-align: center; margin-top: 18px;">
+              <a href="javascript:location.reload()" class="btn-retry">🛒 Nuevo Cálculo</a>
+            </div>
+          </div>
+        `);
+      }
+    }
+  </script>
+</div>
+
+</body>
+</html>

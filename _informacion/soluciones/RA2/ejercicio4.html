@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ejercicio 4 - Tabla de Escalado de Precios por Lotes con Bucle For | ElectroTech</title>
+  <style>
+    :root {
+      --color-primary: #1e3a8a;
+      --color-primary-light: #3b82f6;
+      --color-secondary: #0f766e;
+      --color-success: #15803d;
+      --color-danger: #b91c1c;
+      --color-bg-page: #f8fafc;
+      --color-bg-card: #ffffff;
+      --color-border: #cbd5e1;
+      --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.08);
+      --font-mono: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+      background: var(--color-bg-page);
+      color: #0f172a;
+      line-height: 1.6;
+      padding: 32px 16px;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .report-card {
+      background: var(--color-bg-card);
+      border: 1px solid var(--color-border);
+      border-radius: 12px;
+      padding: 24px;
+      box-shadow: var(--shadow);
+    }
+
+    .report-header {
+      border-bottom: 2px solid #e2e8f0;
+      padding-bottom: 12px;
+      margin-bottom: 20px;
+    }
+    .report-header h2 {
+      font-size: 1.4rem;
+      color: var(--color-primary);
+    }
+    .report-header p {
+      font-size: 0.88rem;
+      color: #64748b;
+    }
+
+    /* Tabla dinámica de escalado de precios */
+    table.pricing-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 16px 0;
+      font-size: 0.92rem;
+    }
+
+    table.pricing-table th,
+    table.pricing-table td {
+      padding: 10px 14px;
+      text-align: right;
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    table.pricing-table th:first-child,
+    table.pricing-table td:first-child {
+      text-align: left;
+    }
+
+    table.pricing-table th {
+      background: #1e3a8a;
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    table.pricing-table tr:nth-child(even) td {
+      background: #f8fafc;
+    }
+
+    table.pricing-table tr:hover td {
+      background: #eff6ff;
+    }
+
+    .discount-pill {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 9999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+    .dto-0 { background: #f1f5f9; color: #64748b; }
+    .dto-5 { background: #e0f2fe; color: #0369a1; }
+    .dto-10 { background: #fef3c7; color: #b45309; }
+    .dto-15 { background: #dcfce7; color: #15803d; }
+
+    .error-card {
+      background: #fef2f2;
+      border-left: 4px solid var(--color-danger);
+      padding: 16px 20px;
+      border-radius: 8px;
+      color: var(--color-danger);
+      box-shadow: var(--shadow);
+    }
+
+    .btn-action {
+      margin-top: 20px;
+      display: inline-block;
+      padding: 10px 20px;
+      background: var(--color-primary);
+      color: #ffffff;
+      text-decoration: none;
+      border-radius: 6px;
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <script>
+    "use strict";
+
+    // 1. Entrada de datos interactiva mediante prompt()
+    const nombreArticulo = prompt("📊 Ingrese el nombre del artículo (ej: Memoria USB 128GB UltraFast):");
+    const precioBaseTexto = prompt("💶 Ingrese el precio unitario base en euros (ej: 12.00):");
+    const maxUnidadesTexto = prompt("📦 Ingrese el número máximo de unidades a presupuestar en la tabla (entero entre 5 y 15):");
+
+    // 2. Validación obligatoria y estricta
+    if (!nombreArticulo || nombreArticulo.trim() === "") {
+      document.write(`
+        <div class="error-card">
+          <h3>❌ Error de entrada de datos</h3>
+          <p>El nombre del artículo no puede dejarse en blanco.</p>
+          <a href="javascript:location.reload()" class="btn-action">🔄 Reintentar</a>
+        </div>
+      `);
+    } else {
+      const precioBase = parseFloat(precioBaseTexto);
+      const maxUnidades = parseInt(maxUnidadesTexto, 10);
+
+      const precioInvalido = isNaN(precioBase) || precioBase <= 0;
+      const unidadesInvalidas = isNaN(maxUnidades) || maxUnidades < 5 || maxUnidades > 15;
+
+      if (precioInvalido || unidadesInvalidas) {
+        document.write(`
+          <div class="error-card">
+            <h3>❌ Error en los parámetros introducidos</h3>
+            <ul>
+              ${precioInvalido ? `<li>El precio base ('${precioBaseTexto}') debe ser un número válido mayor que 0.</li>` : ""}
+              ${unidadesInvalidas ? `<li>La cantidad máxima de unidades ('${maxUnidadesTexto}') debe ser un número entero comprendido obligatoriamente entre 5 y 15.</li>` : ""}
+            </ul>
+            <a href="javascript:location.reload()" class="btn-action">🔄 Reintentar</a>
+          </div>
+        `);
+      } else {
+        // 3. Salida de la ficha y apertura de tabla con document.write()
+        document.write(`
+          <div class="report-card">
+            <div class="report-header">
+              <h2>📊 Catálogo de Escalado de Precios y Lotes por Volumen</h2>
+              <p><strong>Artículo:</strong> ${nombreArticulo} | <strong>Precio base unitario:</strong> ${precioBase.toFixed(2)} €</p>
+            </div>
+
+            <table class="pricing-table">
+              <thead>
+                <tr>
+                  <th>Cantidad de Unidades</th>
+                  <th>% Descuento</th>
+                  <th>Precio Unitario con Dto.</th>
+                  <th>Total a Pagar</th>
+                  <th>Ahorro Acumulado</th>
+                </tr>
+              </thead>
+              <tbody>
+        `);
+
+        // 4. Bucle for determinado desde 1 hasta maxUnidades
+        for (let i = 1; i <= maxUnidades; i++) {
+          let porcentajeDescuento = 0;
+          let claseDto = "dto-0";
+
+          // Tramos de descuento según unidades
+          if (i <= 2) {
+            porcentajeDescuento = 0;
+            claseDto = "dto-0";
+          } else if (i <= 5) {
+            porcentajeDescuento = 5;
+            claseDto = "dto-5";
+          } else if (i <= 9) {
+            porcentajeDescuento = 10;
+            claseDto = "dto-10";
+          } else {
+            porcentajeDescuento = 15;
+            claseDto = "dto-15";
+          }
+
+          // Cálculos aritméticos para la fila
+          const precioConDescuento = precioBase * (1 - porcentajeDescuento / 100);
+          const totalPagar = i * precioConDescuento;
+          const ahorroTotal = (i * precioBase) - totalPagar;
+
+          // Generación dinámica de la fila <tr> dentro del bucle
+          document.write(`
+            <tr>
+              <td><strong>${i} ${i === 1 ? 'unidad' : 'unidades'}</strong></td>
+              <td><span class="discount-pill ${claseDto}">${porcentajeDescuento}%</span></td>
+              <td>${precioConDescuento.toFixed(2)} €</td>
+              <td><strong style="color: var(--color-primary);">${totalPagar.toFixed(2)} €</strong></td>
+              <td style="color: ${ahorroTotal > 0 ? 'var(--color-success)' : '#64748b'}; font-weight: ${ahorroTotal > 0 ? '700' : 'normal'};">
+                ${ahorroTotal > 0 ? '-' + ahorroTotal.toFixed(2) + ' €' : '0.00 €'}
+              </td>
+            </tr>
+          `);
+        }
+
+        // Cierre de la tabla y contenedor
+        document.write(`
+              </tbody>
+            </table>
+
+            <div style="text-align: center; margin-top: 16px;">
+              <a href="javascript:location.reload()" class="btn-action">📊 Presupuestar Otro Lote</a>
+            </div>
+          </div>
+        `);
+      }
+    }
+  </script>
+</div>
+
+</body>
+</html>

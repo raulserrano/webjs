@@ -62,29 +62,31 @@ export const RA3_CONTENT = {
       },
       examples: [
         {
-          id: 'ex-bom-window-timers',
-          title: 'Ejemplo Práctico 1: Temporizadores con Control de Cancelación',
-          description: 'Observa cómo iniciar un contador con setInterval y detenerlo programáticamente con clearInterval al alcanzar un umbral.',
-          initialCode: `// Demostración de control de temporizadores en window
-console.log("=== Temporizador BOM en window ===");
+          id: 'ex-bom-window-properties',
+          title: 'Ejemplo Práctico 1: Inspección de Dimensiones y Estado en el Objeto window',
+          description: 'Observa cómo consultar las dimensiones del viewport, la posición de desplazamiento y el estado del navegador a través de window.',
+          initialCode: `// Demostración de propiedades del objeto global window
+console.log("=== Inspección del Objeto Global window ===");
 
-let contador = 0;
-const limiteMaximo = 4;
+// 1. Dimensiones interiores visibles (viewport)
+console.log("1. Área visible en el navegador:");
+console.log("Ancho interior (innerWidth):", window.innerWidth, "px");
+console.log("Alto interior (innerHeight):", window.innerHeight, "px");
 
-console.log("Iniciando intervalo periódico...");
+// 2. Dimensiones exteriores totales de la ventana
+console.log("\\n2. Dimensiones exteriores totales:");
+console.log("Ancho exterior (outerWidth):", window.outerWidth, "px");
+console.log("Alto exterior (outerHeight):", window.outerHeight, "px");
 
-// Guardamos el identificador del temporizador para poder cancelarlo
-const temporizadorId = setInterval(() => {
-  contador++;
-  console.log(\`[Tick \${contador}] Ejecutado a las: \${new Date().toLocaleTimeString()}\`);
+// 3. Posición de desplazamiento (scroll)
+console.log("\\n3. Desplazamiento actual:");
+console.log("Scroll horizontal (scrollX):", window.scrollX, "px");
+console.log("Scroll vertical (scrollY):", window.scrollY, "px");
 
-  if (contador >= limiteMaximo) {
-    clearInterval(temporizadorId);
-    console.log("✓ Límite alcanzado: Intervalo cancelado con clearInterval.");
-  }
-}, 300);
-
-console.log("ID del temporizador programado:", temporizadorId);`
+// 4. Estado de la ventana
+console.log("\\n4. Estado:");
+console.log("¿Ventana cerrada?:", window.closed);
+console.log("Nombre de la ventana:", window.name || "(sin nombre asignado)");`
         }
       ]
     },
@@ -263,36 +265,31 @@ for (const [clave, valor] of params.entries()) {
       examples: [
         {
           id: 'ex-bom-dialog-flow',
-          title: 'Ejemplo Práctico 3: Lógica de Validación con Confirm y Prompt',
-          description: 'Flujo condicional robusto gestionando las respuestas del usuario y la pulsación del botón Cancelar.',
+          title: 'Ejemplo Práctico 3: Lógica de Validación con Diálogos Modales (prompt y confirm)',
+          description: 'Flujo condicional defensivo gestionando las respuestas del usuario y la pulsación del botón Cancelar sin funciones ni objetos.',
           initialCode: `// Demostración de flujo defensivo con prompt y confirm
-function simularOperacionMatricula(nombreIntroducido, confirmarAccion) {
-  console.log("Iniciando proceso de matriculación...");
+console.log("=== Simulación de Proceso de Matrícula ===");
 
-  // Validación de cancelación o entrada vacía
-  if (nombreIntroducido === null) {
-    console.warn("Operación abortada: El usuario pulsó 'Cancelar'.");
-    return { exito: false, motivo: "CANCELADO" };
-  }
+// 1. Simulación de valores introducidos (como si procediesen de prompt y confirm):
+const nombreIntroducido = "   Ana López   "; // Si pulsase 'Cancelar', sería null
+const confirmarAccion = true;             // Simulación del resultado de confirm()
 
+console.log("Iniciando comprobación de datos...");
+
+// 2. Control de cancelación o datos vacíos
+if (nombreIntroducido === null) {
+  console.warn("Operación abortada: El usuario pulsó 'Cancelar' en el prompt.");
+} else {
   const nombreLimpio = nombreIntroducido.trim();
+
   if (nombreLimpio === "") {
-    console.error("Error: Debe introducir un nombre válido.");
-    return { exito: false, motivo: "NOMBRE_VACIO" };
+    console.error("Error: Debe introducir un nombre válido (no puede estar en blanco).");
+  } else if (!confirmarAccion) {
+    console.warn("Matriculación no confirmada por el usuario en el cuadro confirm.");
+  } else {
+    console.log(\`✓ ¡Matrícula confirmada con éxito para: \${nombreLimpio}!\`);
   }
-
-  if (!confirmarAccion) {
-    console.warn("Matriculación no confirmada.");
-    return { exito: false, motivo: "NO_CONFIRMADO" };
-  }
-
-  console.log(\`✓ ¡Matrícula confirmada con éxito para: \${nombreLimpio}!\`);
-  return { exito: true, alumno: nombreLimpio };
-}
-
-// Simulamos los escenarios de interacción:
-console.log("Escenario 1 (Aceptado):", simularOperacionMatricula("Ana López", true));
-console.log("Escenario 2 (Cancelado):", simularOperacionMatricula(null, false));`
+}`
         }
       ]
     },
@@ -437,10 +434,9 @@ const b = 0.3;
 console.log("0.1 + 0.2 exacto:", a);
 console.log("¿0.1 + 0.2 === 0.3?:", a === b); // false
 
-function sonIgualesFlotantes(n1, n2) {
-  return Math.abs(n1 - n2) < Number.EPSILON;
-}
-console.log("Comparación segura con EPSILON:", sonIgualesFlotantes(a, b)); // true
+const diferencia = Math.abs(a - b);
+const sonIgualesFlotantes = diferencia < Number.EPSILON;
+console.log("Comparación segura con EPSILON:", sonIgualesFlotantes); // true
 
 // 2. Comprobación estricta de tipos numéricos
 console.log("\\n--- Métodos Estáticos de Number ---");
@@ -581,11 +577,12 @@ console.log("Math.trunc(-4.9):", Math.trunc(-4.9));   // -4`
           <li><code>str.replace(patron, nuevoValor)</code>: Reemplaza la <strong>primera</strong> coincidencia si <code>patron</code> es un string. Para reemplazar todas con este método se requiere una RegExp con flag global (<code>/patron/g</code>).</li>
           <li><code>str.replaceAll(patron, nuevoValor)</code> (ES2021): Reemplaza <strong>todas</strong> las coincidencias del string sin requerir expresiones regulares.</li>
           <li><code>str.localeCompare(otraCadena, [locales], [opciones])</code>:
-            <p>Compara dos cadenas según el orden alfabético del idioma del usuario o especificado. Devuelve <code>-1</code> si va antes, <code>1</code> si va después, y <code>0</code> si son equivalentes. <strong>Esencial para ordenar arrays con tildes y letra 'ñ' en español:</strong></p>
+            <p>Compara dos cadenas según el orden alfabético del idioma del usuario o especificado. Devuelve <code>-1</code> si la cadena va antes en el diccionario, <code>1</code> si va después, y <code>0</code> si son equivalentes. <strong>Esencial para comparar palabras con tildes y letra 'ñ' en español:</strong></p>
             <pre style="background: var(--bg-code-editor); border: 1px solid rgba(87, 76, 67, 0.3); padding: 8px; border-radius: var(--radius-sm); font-family: var(--font-code); font-size: 0.85rem; color: #10b981;">
-const alumnos = ["Óscar", "Álvaro", "Nuria", "Ñoño", "Daniel"];
-alumnos.sort((a, b) => a.localeCompare(b, "es"));
-// Resultado ordenado correctamente: ["Álvaro", "Daniel", "Nuria", "Ñoño", "Óscar"]
+const palabra1 = "Álvaro";
+const palabra2 = "Daniel";
+console.log(palabra1.localeCompare(palabra2, "es")); // -1 ("Álvaro" va antes que "Daniel")
+console.log("Ñoño".localeCompare("Nuria", "es"));    // 1 ("Ñoño" va después que "Nuria")
             </pre>
           </li>
           <li><code>str.normalize([forma])</code>: Normaliza caracteres diacríticos en Unicode (ej: descomponer <code>"é"</code> en <code>"e" + acento</code> con forma <code>"NFD"</code> para eliminar tildes fácilmente).</li>
@@ -607,7 +604,7 @@ alumnos.sort((a, b) => a.localeCompare(b, "es"));
         {
           id: 'ex-string-manipulation-pipeline',
           title: 'Ejemplo Práctico 5: Pipeline de Sanitización, Búsqueda, Máscaras con padStart y Normalización',
-          description: 'Flujo completo de procesamiento de cadenas: limpieza de espacios, extracción con slice y at, formateo de números de cuenta con padStart y ordenación con localeCompare.',
+          description: 'Flujo completo de procesamiento de cadenas: limpieza de espacios, extracción con slice y at, formateo de números de cuenta con padStart y comparación con localeCompare.',
           initialCode: `// Demostración completa de métodos del objeto predefinido String
 console.log("=== Pipeline de Manipulación de String ===");
 
@@ -640,10 +637,14 @@ const textoOriginal = "El servidor A y el servidor B reportan OK.";
 const textoCambiado = textoOriginal.replaceAll("servidor", "nodo");
 console.log("\\nReemplazo con replaceAll:", textoCambiado);
 
-// 5. Ordenación lingüística en español con localeCompare
-const nombres = ["Zapata", "Ángel", "Ñoño", "Bárbara", "Álvaro"];
-const ordenados = [...nombres].sort((a, b) => a.localeCompare(b, "es"));
-console.log("\\nOrdenación correcta en español (localeCompare):", ordenados);`
+// 5. Comparación lingüística en español con localeCompare
+const palabraA = "Álvaro";
+const palabraB = "Daniel";
+const comparacion = palabraA.localeCompare(palabraB, "es");
+console.log("\\nComparación con localeCompare ('Álvaro' vs 'Daniel'):", comparacion);
+if (comparacion < 0) {
+  console.log(\`"\${palabraA}" se sitúa alfabéticamente antes que "\${palabraB}" en español.\`);
+}`
         }
       ]
     },
@@ -907,99 +908,82 @@ console.log(\`Transformación: \${fechaIso} => \${fechaEspañola}\`);`
         </ul>
 
         <h4>C. Serialización y Deserialización Segura con <code>JSON</code></h4>
-        <p>Dado que Web Storage solo guarda cadenas, para almacenar objetos, arrays o booleanos sin perder su estructura se utiliza el objeto nativo <strong><code>JSON</code></strong>:</p>
+        <p>Dado que Web Storage solo guarda cadenas de texto, para almacenar números, booleanos u otros datos sin perder su formato o precisión se utiliza el objeto nativo <strong><code>JSON</code></strong>:</p>
         <pre style="background: var(--bg-code-editor); border: 1px solid rgba(87, 76, 67, 0.3); padding: 12px; border-radius: var(--radius-sm); font-family: var(--font-code); font-size: 0.85rem; color: #fbd38d;">
-// 1. Escritura: Objeto -> String JSON -> localStorage
-const usuario = { id: 101, nombre: "Lucía", roles: ["admin", "editor"] };
-localStorage.setItem("sesion_usuario", JSON.stringify(usuario));
+// 1. Escritura: Conversión a cadena de texto JSON -> localStorage
+const puntuacionRecord = 9500;
+localStorage.setItem("record_actual", JSON.stringify(puntuacionRecord));
 
-// 2. Lectura Segura: localStorage -> Parseo con try/catch -> Objeto JS
-function obtenerSesionSegura(clave) {
-  try {
-    const raw = localStorage.getItem(clave);
-    return raw ? JSON.parse(raw) : null;
-  } catch (err) {
-    console.error("Error al deserializar JSON de almacenamiento:", err.message);
-    return null; // Retorno seguro ante corrupción de datos
+// 2. Lectura Segura: localStorage -> Parseo con JSON.parse y try/catch
+let puntuacionRecuperada = 0;
+try {
+  const datoCrudo = localStorage.getItem("record_actual");
+  if (datoCrudo !== null) {
+    puntuacionRecuperada = JSON.parse(datoCrudo);
   }
+} catch (error) {
+  console.error("Error al procesar JSON de almacenamiento:", error.message);
 }
+console.log("Puntuación:", puntuacionRecuperada, typeof puntuacionRecuperada); // 9500 "number"
         </pre>
 
         <h4>D. Gestión de Errores: La Excepción <code>QuotaExceededError</code></h4>
-        <p>Cuando el almacén alcanza el límite de memoria asignado por el navegador (~5 MB por origen) o cuando el usuario navega en modos ultra-restrictivos de privacidad, <code>setItem()</code> lanza una excepción de tipo <code>DOMException: QuotaExceededError</code>. Toda escritura en almacenamiento persistente debe estar protegida dentro de un bloque <code>try / catch</code>.</p>
+        <p>Cuando el almacén alcanza el límite de memoria asignado por el navegador (~5 MB por origen) o cuando el usuario navega en modos ultra-restrictivos de privacidad, <code>setItem()</code> lanza una excepción de tipo <code>DOMException: QuotaExceededError</code>. Por esta razón, las escrituras en almacenamiento persistente deben estar protegidas dentro de un bloque <code>try / catch</code>.</p>
 
         <h4>E. Sincronización Multi-Pestaña con el Evento <code>storage</code></h4>
-        <p>Cuando un script modifica <code>localStorage</code>, el navegador emite un evento <code>storage</code> en el objeto <code>window</code>:</p>
-        <pre style="background: var(--bg-code-editor); border: 1px solid rgba(87, 76, 67, 0.3); padding: 10px; border-radius: var(--radius-sm); font-family: var(--font-code); font-size: 0.85rem; color: #10b981;">
-window.addEventListener("storage", (evento) => {
-  console.log(\`Clave modificada: \${evento.key}\`);
-  console.log(\`Valor anterior: \${evento.oldValue}\`);
-  console.log(\`Nuevo valor: \${evento.newValue}\`);
-  console.log(\`Origen que disparó el cambio: \${evento.url}\`);
-});
-        </pre>
-        <p><strong>Comportamiento canónico de examen FP:</strong> El evento <code>storage</code> <strong>NO</strong> se dispara en la pestaña que realizó la modificación, sino en <em>todas las demás pestañas o ventanas abiertas del mismo origen</em>. Esto permite sincronizar carritos de compra o estados de autenticación en tiempo real sin recargar.</p>
+        <p>Cuando un script de una pestaña modifica <code>localStorage</code>, el navegador emite automáticamente un evento <code>storage</code> en el objeto <code>window</code> de <strong>todas las demás pestañas abiertas del mismo origen</strong> (no se dispara en la misma pestaña que provocó el cambio). Este mecanismo del BOM permite sincronizar estados o carritos de compra entre pestañas en tiempo real.</p>
       `,
       callout: {
         type: 'architecture',
-        title: 'La Trampa de almacenar objetos sin JSON.stringify',
-        text: 'Si ejecutas <code>localStorage.setItem("user", { nombre: "Carlos" })</code> sin serializar, JavaScript aplicará coerción implícita: <code>String({ nombre: "Carlos" })</code> se convertirá en <code>"[object Object]"</code>. Al leer con <code>getItem("user")</code> recibirás la cadena <code>"[object Object]"</code> y habrás perdido todos los datos. ¡Aplica siempre <code>JSON.stringify()</code> al guardar y <code>JSON.parse()</code> al recuperar!'
+        title: 'Persistencia de Tipos en Web Storage',
+        text: '<code>localStorage</code> y <code>sessionStorage</code> solo almacenan cadenas de texto. Si guardas un número con <code>localStorage.setItem("edad", 25)</code>, al leerlo con <code>getItem("edad")</code> obtendrás la cadena <code>"25"</code>. Para preservar o recuperar el tipo de dato primitivo original, se utiliza conversión explícita (como <code>Number()</code>) o la serialización nativa con <code>JSON.stringify()</code> y <code>JSON.parse()</code>.'
       },
       examples: [
         {
           id: 'ex-webstorage-json-manager',
           title: 'Ejemplo Práctico 8: Gestor de Persistencia y Preferencias con Web Storage y JSON',
-          description: 'Implementación didáctica y segura de un servicio de almacenamiento desacoplado con soporte de serialización JSON y gestión de excepciones.',
-          initialCode: `// Demostración de Almacenamiento Web estructurado con localStorage y JSON
-// 1. Servicio desacoplado de Storage (Patrón Repository)
-const StorageService = {
-  guardar(clave, valor) {
-    try {
-      const serializado = JSON.stringify(valor);
-      localStorage.setItem(clave, serializado);
-      console.log(\`✓ Guardado en Storage [\${clave}]:\`, serializado);
-      return true;
-    } catch (err) {
-      console.error(\`Error al guardar en Storage [\${clave}]:\`, err.message);
-      return false;
-    }
-  },
+          description: 'Persistencia directa con localStorage, verificación de tipos textuales, conversión explícita y serialización/deserialización con JSON.',
+          initialCode: `// Demostración de persistencia en el navegador con localStorage y JSON
+console.log("=== Persistencia con Web Storage y JSON ===");
 
-  recuperar(clave, valorPorDefecto = null) {
-    try {
-      const datos = localStorage.getItem(clave);
-      if (datos === null) return valorPorDefecto;
-      return JSON.parse(datos);
-    } catch (err) {
-      console.warn(\`Error al parsear datos de [\${clave}], usando fallback:\`, err.message);
-      return valorPorDefecto;
-    }
-  },
+// 1. Guardar pares clave-valor en localStorage
+localStorage.setItem("temaVisual", "dark");
+localStorage.setItem("tamanoFuente", "18");
+localStorage.setItem("sesionActiva", "true");
 
-  eliminar(clave) {
-    localStorage.removeItem(clave);
-    console.log(\`✓ Clave eliminada [\${clave}]\`);
-  }
-};
+console.log("1. Total de elementos almacenados en localStorage:", localStorage.length);
 
-// 2. Caso de uso: Guardar configuración de tema y carrito de un usuario
-const perfilAlumno = {
-  usuarioId: "daw2-042",
-  preferencias: { tema: "dark", fontSize: 16 },
-  modulosMatriculados: ["DWEC", "DIW", "DAW"],
-  ultimoAcceso: new Date().toISOString()
-};
+// 2. Recuperar valores y comprobar que siempre son de tipo String
+const temaRecuperado = localStorage.getItem("temaVisual");
+const fuenteRecuperada = localStorage.getItem("tamanoFuente");
+const sesionRecuperada = localStorage.getItem("sesionActiva");
 
-// Guardamos en localStorage
-StorageService.guardar("perfil_estudiante", perfilAlumno);
+console.log("\\n2. Valores recuperados:");
+console.log("Tema:", temaRecuperado, "(tipo:", typeof temaRecuperado, ")");
+console.log("Fuente:", fuenteRecuperada, "(tipo:", typeof fuenteRecuperada, ")");
+console.log("Sesión:", sesionRecuperada, "(tipo:", typeof sesionRecuperada, ")");
 
-// Recuperamos y comprobamos integridad de los tipos
-const recuperado = StorageService.recuperar("perfil_estudiante");
-console.log("\\n--- Datos Recuperados ---");
-console.log("Nombre de usuario:", recuperado.usuarioId);
-console.log("Tema visual:", recuperado.preferencias.tema);
-console.log("Módulos (Array):", recuperado.modulosMatriculados.join(", "));
-console.log("Total claves en localStorage:", localStorage.length);`
+// 3. Conversión explícita necesaria con tipos primitivos
+const tamanoNumerico = Number(fuenteRecuperada);
+const esSesionBooleana = (sesionRecuperada === "true");
+console.log("Fuente convertida a número:", tamanoNumerico, "(tipo:", typeof tamanoNumerico, ")");
+console.log("Sesión convertida a booleano:", esSesionBooleana, "(tipo:", typeof esSesionBooleana, ")");
+
+// 4. Uso del objeto nativo JSON para serializar y deserializar valores
+const numeroOriginal = 1500;
+const jsonNumero = JSON.stringify(numeroOriginal);
+console.log("\\n3. Serialización JSON de número:", jsonNumero, "(tipo:", typeof jsonNumero, ")");
+
+const numeroParseado = JSON.parse(jsonNumero);
+console.log("Deserialización con JSON.parse():", numeroParseado, "(tipo:", typeof numeroParseado, ")");
+
+// 5. Comprobar existencia y eliminar claves
+console.log("\\n4. Comprobación y borrado:");
+console.log("¿Existe 'temaVisual'?:", localStorage.getItem("temaVisual") !== null);
+console.log("¿Existe 'claveInexistente'?:", localStorage.getItem("claveInexistente") !== null);
+
+localStorage.removeItem("sesionActiva");
+console.log("Tras eliminar 'sesionActiva', total de claves restantes:", localStorage.length);`
         }
       ]
     }
@@ -1077,18 +1061,17 @@ const h3 = window.innerHeight;`,
       difficultyClass: 'diff-examen',
       topicTag: 'BOM: Diálogos Modales y Event Loop',
       question: '¿Qué consecuencia técnica directa ocurre en el navegador al ejecutarse una llamada a window.alert() o window.prompt()?',
-      codeSnippet: `console.log("Paso 1");
-setTimeout(() => console.log("Paso 2 (Timer)"), 0);
-alert("Atención docente");
-console.log("Paso 3");`,
+      codeSnippet: `console.log("Paso 1: Antes del diálogo");
+alert("Atención: Mensaje del sistema");
+console.log("Paso 2: Después del diálogo");`,
       options: [
-        'alert() se ejecuta de forma asíncrona mediante una Promesa y no detiene la ejecución',
-        'alert() detiene síncronamente el hilo principal (UI Thread), congelando el renderizado y los temporizadores hasta que el usuario pulse Aceptar',
-        'alert() se envía a la cola de microtareas y se ejecuta después de console.log("Paso 3")',
-        'El navegador ignora la llamada a alert() si hay temporizadores pendientes en la cola de tareas'
+        'alert() se ejecuta en segundo plano y el navegador continúa ejecutando código sin esperar al usuario',
+        'alert() detiene síncronamente el hilo principal (UI Thread), congelando la ejecución del código y el renderizado hasta que el usuario pulse Aceptar',
+        'alert() lanza un error en tiempo de ejecución si se invoca dentro de un script de cliente',
+        'El navegador omite automáticamente la llamada a alert() en entornos de desarrollo modernos'
       ],
       correctIndex: 1,
-      explanation: 'Los diálogos modales clásicos (alert, confirm, prompt) son síncronos y bloqueantes: suspenden la ejecución del hilo principal de JavaScript (Event Loop) y congelan el renderizado del navegador hasta que el usuario interactúe y cierre la ventana modal del sistema.'
+      explanation: 'Los métodos de diálogo modal clásicos (alert, confirm, prompt) son síncronos y bloqueantes: suspenden la ejecución del hilo principal de JavaScript y congelan el renderizado del navegador hasta que el usuario interactúe y cierre la ventana modal.'
     },
 
     {
@@ -1229,23 +1212,21 @@ console.log(resultado);`,
       id: 'quiz-ra3-12',
       difficulty: 'Examen FP',
       difficultyClass: 'diff-examen',
-      topicTag: 'JSON: Tipos No Serializables',
-      question: '¿Qué ocurre al serializar con JSON.stringify() un objeto que contiene funciones, undefined o símbolos?',
-      codeSnippet: `const datos = {
-  nombre: "Carlos",
-  calcular: function() { return 10; },
-  extra: undefined,
-  id: Symbol("alumno")
-};
-console.log(JSON.stringify(datos));`,
+      topicTag: 'JSON: Tipos de Datos y Serialización',
+      question: 'Al utilizar el objeto nativo JSON para serializar y deserializar datos primitivos, ¿cuál es el resultado de evaluar el siguiente código?',
+      codeSnippet: `const datoOriginal = 42;
+const serializado = JSON.stringify(datoOriginal);
+const deserializado = JSON.parse(serializado);
+
+console.log(typeof serializado, typeof deserializado);`,
       options: [
-        'Lanza un TypeError por contener tipos incompatibles',
-        '{"nombre":"Carlos","calcular":"function","extra":null,"id":null}',
-        '{"nombre":"Carlos"} (las propiedades con funciones, undefined y Symbol son omitidas)',
-        '{"nombre":"Carlos","calcular":{},"extra":{},"id":{}}'
+        '"string" "number"',
+        '"number" "string"',
+        '"string" "string"',
+        '"number" "number"'
       ],
-      correctIndex: 2,
-      explanation: 'En la especificación oficial de JSON (RFC 8259), no existen tipos para funciones, undefined ni Symbols. Al invocar JSON.stringify() sobre un objeto, las propiedades cuyos valores sean funciones, undefined o Symbol son omitidas por completo de la cadena resultante.'
+      correctIndex: 0,
+      explanation: '"JSON.stringify(42)" convierte el número a su representación textual en formato JSON, devolviendo la cadena "42" (de tipo string). Posteriormente, "JSON.parse("42")" procesa dicha cadena y reconstruye el valor primitivo numérico 42 (de tipo number).'
     },
 
     {
@@ -1271,21 +1252,20 @@ sessionStorage.setItem("token_temporal", "xyz-123");`,
       id: 'quiz-ra3-14',
       difficulty: 'Medio',
       difficultyClass: 'diff-medio',
-      topicTag: 'Web Storage: Serialización y Coerción de Tipos',
-      question: 'Si ejecutamos localStorage.setItem("usuario", { nombre: "Carlos", curso: "DAW2" }) sin serializar previamente con JSON.stringify(), ¿qué devolverá después localStorage.getItem("usuario")?',
-      codeSnippet: `const alumno = { nombre: "Carlos", curso: "DAW2" };
-localStorage.setItem("usuario", alumno);
+      topicTag: 'Web Storage: Tipos y Almacenamiento Textual',
+      question: '¿Qué tipo de dato y valor devuelve localStorage.getItem("puntuacion") tras ejecutar el siguiente código?',
+      codeSnippet: `localStorage.setItem("puntuacion", 100);
 
-const recuperado = localStorage.getItem("usuario");
-console.log(recuperado);`,
+const recuperado = localStorage.getItem("puntuacion");
+console.log(typeof recuperado, recuperado);`,
       options: [
-        'La cadena "[object Object]", perdiéndose los datos originales por coerción implícita a String',
-        'El objeto JavaScript original { nombre: "Carlos", curso: "DAW2" }',
-        'Lanza una excepción de tipo DOMException: InvalidTypeException',
-        'null, porque Web Storage rechaza silenciosamente cualquier valor que no sea de tipo string'
+        '"string" con el valor "100", ya que Web Storage siempre almacena y retorna los valores como cadenas de texto',
+        '"number" con el valor 100, preservando el tipo primitivo original sin alteraciones',
+        'null, porque setItem() rechaza silenciosamente cualquier valor que no sea de tipo string',
+        'Lanza una excepción de tipo TypeError en tiempo de ejecución'
       ],
       correctIndex: 0,
-      explanation: 'La Web Storage API (localStorage y sessionStorage) solo almacena cadenas de texto. Cuando se pasa un valor que no es string como segundo parámetro de setItem(), JavaScript ejecuta internamente String(valor). Al convertir un objeto plano, String({ ... }) produce la cadena literal "[object Object]", corrompiendo la información. Por ello es obligatorio usar JSON.stringify() al guardar y JSON.parse() al recuperar.'
+      explanation: 'La Web Storage API (localStorage y sessionStorage) solo almacena cadenas de texto. Cuando se pasa un valor no textual como segundo parámetro de setItem() (en este caso el número 100), JavaScript ejecuta internamente String(100), guardándolo como "100". Al recuperarlo con getItem(), el resultado devuelto es siempre de tipo "string", requiriendo conversión explícita con Number() o JSON.parse() si se desea operar numéricamente.'
     }
   ],
 
@@ -1296,64 +1276,70 @@ console.log(recuperado);`,
   challenges: [
     {
       id: 'challenge-ra3-1',
-      title: 'Reto 1: Extractor de Parámetros de URL con URLSearchParams',
+      title: 'Reto 1: Extractor y Validador de Parámetros de URL con URLSearchParams',
       difficulty: 'Básico',
       topicTag: 'BOM: location & search',
       type: 'variable',
-      targetVars: ['parametrosExtraidos', 'totalParametros'],
-      instructions: `En el desarrollo web con JavaScript, procesar la cadena de consulta (query string) de una URL es una tarea diaria.
+      targetVars: ['existeParametro', 'valorParametro', 'totalParametros'],
+      instructions: `En el desarrollo web cliente, procesar la cadena de consulta (query string) de una URL es una tarea habitual mediante el objeto nativo del BOM <code>URLSearchParams</code>:
       <ul>
-        <li>Dada la variable de entrada <code>cadenaQuery</code> (que puede comenzar con <code>?</code> o no, o estar vacía):</li>
-        <li>Utiliza el objeto nativo <code>URLSearchParams</code> para procesar la cadena.</li>
-        <li>Construye un objeto JavaScript plano en <code>parametrosExtraidos</code> con cada par clave-valor.</li>
-        <li>Asigna a <code>totalParametros</code> el número de parámetros distintos presentes en la consulta.</li>
-        <li>Ejemplo: Para <code>"?modulo=0612&curso=2"</code> debe producir <code>parametrosExtraidos = { modulo: "0612", curso: "2" }</code> y <code>totalParametros = 2</code>.</li>
-        <li>Si la cadena está vacía (<code>""</code>), <code>parametrosExtraidos</code> debe ser un objeto vacío <code>{}</code> y <code>totalParametros = 0</code>.</li>
+        <li>Dada la variable de entrada <code>cadenaQuery</code> (que puede comenzar con <code>?</code> o no, o estar vacía) y la variable <code>parametroBuscado</code> (nombre del parámetro a consultar).</li>
+        <li>Instancia un objeto <code>URLSearchParams</code> a partir de <code>cadenaQuery</code>.</li>
+        <li>Asigna a <code>existeParametro</code> un booleano (<code>true</code> o <code>false</code>) indicando si <code>parametroBuscado</code> está presente en la consulta mediante el método <code>has()</code>.</li>
+        <li>Asigna a <code>valorParametro</code> el valor de dicho parámetro obtenido con <code>get()</code>. Si el parámetro no existe o la cadena está vacía, debe contener una cadena vacía <code>""</code>.</li>
+        <li>Asigna a <code>totalParametros</code> el número de parámetros presentes en la consulta (contando las claves devueltas con <code>keys()</code> o mediante la propiedad <code>size</code>). Si la cadena está vacía, debe ser <code>0</code>.</li>
       </ul>`,
-      starterCode: `// Variable de entrada (query string simulada):
+      starterCode: `// Variables de entrada (query string simulada y parámetro a buscar):
 let cadenaQuery = "?modulo=0612&ciclo=DAW&curso=2";
+let parametroBuscado = "ciclo";
 
 // Variables de resultado:
-let parametrosExtraidos = {};
+let existeParametro = false;
+let valorParametro = "";
 let totalParametros = 0;
 
-// TODO: Utiliza URLSearchParams para poblar parametrosExtraidos y contar totalParametros:
+// TODO: Utiliza URLSearchParams para consultar el parámetro y contar el total:
 
 
-console.log("Parámetros extraídos:", parametrosExtraidos);
+console.log("¿Existe parámetro?:", existeParametro);
+console.log("Valor:", valorParametro);
 console.log("Total parámetros:", totalParametros);`,
-      hint: 'Crea const sp = new URLSearchParams(cadenaQuery); luego itera con for (const [k, v] of sp.entries()) y asigna parametrosExtraidos[k] = v.',
+      hint: 'Crea const sp = new URLSearchParams(cadenaQuery); luego usa sp.has(parametroBuscado) y sp.get(parametroBuscado). Para contar, puedes iterar for (const k of sp.keys()) totalParametros++ o consultar sp.size.',
       tests: [
         {
-          name: 'Extrae correctamente parámetros estándar con ? inicial',
-          inputs: { cadenaQuery: "?modulo=0612&ciclo=DAW&curso=2" },
+          name: 'Comprueba y extrae correctamente parámetro estándar con ? inicial',
+          inputs: { cadenaQuery: "?modulo=0612&ciclo=DAW&curso=2", parametroBuscado: "ciclo" },
           expected: {
-            parametrosExtraidos: { modulo: "0612", ciclo: "DAW", curso: "2" },
+            existeParametro: true,
+            valorParametro: "DAW",
             totalParametros: 3
           }
         },
         {
           name: 'Procesa query string sin el carácter ? inicial',
-          inputs: { cadenaQuery: "usuario=raulp&rol=docente" },
+          inputs: { cadenaQuery: "usuario=raulp&rol=docente", parametroBuscado: "rol" },
           expected: {
-            parametrosExtraidos: { usuario: "raulp", rol: "docente" },
+            existeParametro: true,
+            valorParametro: "docente",
             totalParametros: 2
           }
         },
         {
-          name: 'Maneja cadena vacía devolviendo objeto vacío y contador en 0',
-          inputs: { cadenaQuery: "" },
+          name: 'Devuelve valores por defecto cuando el parámetro no existe',
+          inputs: { cadenaQuery: "?codigo=0612", parametroBuscado: "inexistente" },
           expected: {
-            parametrosExtraidos: {},
-            totalParametros: 0
+            existeParametro: false,
+            valorParametro: "",
+            totalParametros: 1
           }
         },
         {
-          name: 'Extrae un único parámetro correctamente',
-          inputs: { cadenaQuery: "?id=105" },
+          name: 'Maneja cadena vacía devolviendo false, cadena vacía y 0 parámetros',
+          inputs: { cadenaQuery: "", parametroBuscado: "id" },
           expected: {
-            parametrosExtraidos: { id: "105" },
-            totalParametros: 1
+            existeParametro: false,
+            valorParametro: "",
+            totalParametros: 0
           }
         }
       ]
@@ -1365,14 +1351,15 @@ console.log("Total parámetros:", totalParametros);`,
       difficulty: 'Básico',
       topicTag: 'Objeto Nativo Math',
       type: 'variable',
-      targetVars: ['sumaTotal', 'mediaAritmetica', 'tiradasGeneradas'],
-      instructions: `Simula el lanzamiento controlado de un dado o generación de números enteros pseudoaleatorios dentro de un rango utilizando el objeto nativo <code>Math</code>:
+      targetVars: ['sumaTotal', 'mediaAritmetica', 'valorMinimo', 'valorMaximo'],
+      instructions: `Simula la generación de números enteros pseudoaleatorios dentro de un rango utilizando el objeto nativo <code>Math</code>:
       <ul>
         <li>Dadas las entradas: <code>limiteMin</code>, <code>limiteMax</code> y <code>cantidadTiradas</code>.</li>
-        <li>Genera exactamente <code>cantidadTiradas</code> números enteros aleatorios uniformemente distribuidos en el rango cerrado <code>[limiteMin, limiteMax]</code> (ambos límites inclusive) mediante la fórmula oficial con <code>Math.floor</code> y <code>Math.random</code>.</li>
-        <li>Guarda los números en el array <code>tiradasGeneradas</code>.</li>
-        <li>Calcula la <code>sumaTotal</code> de todos los valores generados.</li>
-        <li>Calcula la <code>mediaAritmetica</code> redondeada a 2 decimales (como tipo <code>number</code>, usando <code>Number((sumaTotal / cantidadTiradas).toFixed(2))</code>). Si <code>cantidadTiradas</code> es 0, la suma y la media deben ser 0.</li>
+        <li>Genera exactamente <code>cantidadTiradas</code> números enteros aleatorios uniformemente distribuidos en el rango cerrado <code>[limiteMin, limiteMax]</code> (ambos límites inclusive) mediante la fórmula con <code>Math.floor</code> y <code>Math.random</code>.</li>
+        <li>Calcula la <code>sumaTotal</code> acumulando todos los valores generados.</li>
+        <li>Determina el <code>valorMinimo</code> y el <code>valorMaximo</code> obtenidos utilizando <code>Math.min</code> y <code>Math.max</code>.</li>
+        <li>Calcula la <code>mediaAritmetica</code> redondeada a 2 decimales (como tipo <code>number</code>, usando <code>Number((sumaTotal / cantidadTiradas).toFixed(2))</code>).</li>
+        <li>Si <code>cantidadTiradas</code> es 0, todas las métricas (<code>sumaTotal</code>, <code>mediaAritmetica</code>, <code>valorMinimo</code> y <code>valorMaximo</code>) deben valer 0.</li>
       </ul>`,
       starterCode: `// Variables de entrada:
 let limiteMin = 1;
@@ -1380,61 +1367,60 @@ let limiteMax = 6;
 let cantidadTiradas = 5;
 
 // Variables de resultado:
-let tiradasGeneradas = [];
 let sumaTotal = 0;
 let mediaAritmetica = 0;
+let valorMinimo = 0;
+let valorMaximo = 0;
 
-// TODO: Genera las tiradas en el rango [limiteMin, limiteMax] y calcula suma y media:
+// TODO: Genera las tiradas en el rango [limiteMin, limiteMax] calculando suma, media, mínimo y máximo:
 
 
-console.log("Tiradas:", tiradasGeneradas);
-console.log("Suma Total:", sumaTotal, "| Media:", mediaAritmetica);`,
-      hint: 'Usa la fórmula: Math.floor(Math.random() * (limiteMax - limiteMin + 1)) + limiteMin dentro de un bucle de 0 a cantidadTiradas.',
+console.log("Suma Total:", sumaTotal, "| Media:", mediaAritmetica);
+console.log("Mínimo:", valorMinimo, "| Máximo:", valorMaximo);`,
+      hint: 'Usa un bucle de 1 a cantidadTiradas con la fórmula: Math.floor(Math.random() * (limiteMax - limiteMin + 1)) + limiteMin. Actualiza valorMinimo y valorMaximo con Math.min y Math.max.',
       tests: [
         {
-          name: 'Genera exactamente la cantidad de tiradas pedida dentro de los límites',
-          inputs: { limiteMin: 1, limiteMax: 6, cantidadTiradas: 6 },
-          customCheck: (outputs) => {
-            const { tiradasGeneradas, sumaTotal, mediaAritmetica } = outputs;
-            if (!Array.isArray(tiradasGeneradas) || tiradasGeneradas.length !== 6) return false;
-            const todosEnRango = tiradasGeneradas.every(n => Number.isInteger(n) && n >= 1 && n <= 6);
-            if (!todosEnRango) return false;
-            const sumaReal = tiradasGeneradas.reduce((a, b) => a + b, 0);
-            if (sumaTotal !== sumaReal) return false;
-            const mediaReal = Number((sumaReal / 6).toFixed(2));
-            return Math.abs(mediaAritmetica - mediaReal) < 0.01;
-          },
-          customError: 'Las tiradas deben ser números enteros entre 1 y 6, y la suma/media deben coincidir con los números generados.'
-        },
-        {
-          name: 'Para límites idénticos (min = max = 10) todas las tiradas son 10',
+          name: 'Para límites idénticos (min = max = 10) todas las métricas son 10 y suma 40',
           inputs: { limiteMin: 10, limiteMax: 10, cantidadTiradas: 4 },
           expected: {
-            tiradasGeneradas: [10, 10, 10, 10],
             sumaTotal: 40,
-            mediaAritmetica: 10
+            mediaAritmetica: 10,
+            valorMinimo: 10,
+            valorMaximo: 10
           }
         },
         {
-          name: 'Maneja cantidadTiradas = 0 devolviendo array vacío y 0 en métricas',
+          name: 'Maneja cantidadTiradas = 0 devolviendo 0 en todas las métricas',
           inputs: { limiteMin: 5, limiteMax: 15, cantidadTiradas: 0 },
           expected: {
-            tiradasGeneradas: [],
             sumaTotal: 0,
-            mediaAritmetica: 0
+            mediaAritmetica: 0,
+            valorMinimo: 0,
+            valorMaximo: 0
           }
         },
         {
-          name: 'Rango de 1 tirada única en límites [50, 100]',
-          inputs: { limiteMin: 50, limiteMax: 100, cantidadTiradas: 1 },
+          name: 'Rango de 1 tirada única en límites [50, 50]',
+          inputs: { limiteMin: 50, limiteMax: 50, cantidadTiradas: 1 },
+          expected: {
+            sumaTotal: 50,
+            mediaAritmetica: 50,
+            valorMinimo: 50,
+            valorMaximo: 50
+          }
+        },
+        {
+          name: 'Genera tiradas válidas dentro de rango [1, 6] con suma y media coherentes',
+          inputs: { limiteMin: 1, limiteMax: 6, cantidadTiradas: 10 },
           customCheck: (outputs) => {
-            const { tiradasGeneradas, sumaTotal, mediaAritmetica } = outputs;
-            return tiradasGeneradas.length === 1 &&
-              tiradasGeneradas[0] >= 50 && tiradasGeneradas[0] <= 100 &&
-              sumaTotal === tiradasGeneradas[0] &&
-              mediaAritmetica === tiradasGeneradas[0];
+            const { sumaTotal, mediaAritmetica, valorMinimo, valorMaximo } = outputs;
+            if (sumaTotal < 10 || sumaTotal > 60) return false;
+            if (valorMinimo < 1 || valorMinimo > 6) return false;
+            if (valorMaximo < valorMinimo || valorMaximo > 6) return false;
+            const mediaEsperada = Number((sumaTotal / 10).toFixed(2));
+            return Math.abs(mediaAritmetica - mediaEsperada) < 0.01;
           },
-          customError: 'Una única tirada debe ser un entero en el rango [50, 100].'
+          customError: 'Los valores generados deben estar entre 1 y 6, y la media debe coincidir con sumaTotal / 10 redondeada a 2 decimales.'
         }
       ]
     },
@@ -1452,7 +1438,7 @@ console.log("Suma Total:", sumaTotal, "| Media:", mediaAritmetica);`,
         <li>Instancia sendos objetos <code>Date</code> a partir de dichas cadenas.</li>
         <li>Calcula los días naturales completos de diferencia absoluta entre ambas fechas y guárdalo en <code>diasDiferencia</code> (usando la diferencia de milisegundos con <code>Math.round(Math.abs(fFin - fInicio) / (1000 * 60 * 60 * 24))</code>).</li>
         <li>Determina si la fecha de inicio es estrictamente posterior a la fecha de fin y asígnalo al booleano <code>estaVencido</code> (es decir, <code>fInicio.getTime() > fFin.getTime()</code>).</li>
-        <li>Asigna a <code>diaSemanaInicio</code> el nombre del día de la semana de la fecha de inicio en español: <code>"domingo"</code>, <code>"lunes"</code>, <code>"martes"</code>, <code>"miércoles"</code>, <code>"jueves"</code>, <code>"viernes"</code> o <code>"sábado"</code> (recuerda que <code>getDay()</code> devuelve 0 para domingo, 1 para lunes, etc.).</li>
+        <li>Asigna a <code>diaSemanaInicio</code> el nombre del día de la semana de la fecha de inicio en español: <code>"domingo"</code>, <code>"lunes"</code>, <code>"martes"</code>, <code>"miércoles"</code>, <code>"jueves"</code>, <code>"viernes"</code> o <code>"sábado"</code> (recuerda que <code>getDay()</code> devuelve 0 para domingo, 1 para lunes, etc.; puedes asignarlo mediante una sentencia <code>switch</code>).</li>
       </ul>`,
       starterCode: `// Variables de entrada:
 let fechaInicioStr = "2026-09-01";
@@ -1469,7 +1455,7 @@ let diaSemanaInicio = "";
 console.log("Días de diferencia:", diasDiferencia);
 console.log("¿Está vencido?:", estaVencido);
 console.log("Día de inicio:", diaSemanaInicio);`,
-      hint: 'Milisegundos en un día: 1000 * 60 * 60 * 24 = 86400000. Mapea getDay() con un array ["domingo", "lunes", "martes", "miércoles", "jueves", "viernes", "sábado"].',
+      hint: 'Milisegundos en un día: 1000 * 60 * 60 * 24 = 86400000. Evalúa getDay() mediante un bloque switch: case 0: diaSemanaInicio = "domingo"; case 1: diaSemanaInicio = "lunes"; etc.',
       tests: [
         {
           name: 'Calcula 10 días entre 01/09/2026 (martes) y 11/09/2026',
@@ -1661,94 +1647,87 @@ console.log("Dominio extraído:", dominioExtraido);`,
 
     {
       id: 'challenge-ra3-6',
-      title: 'Reto 6: Serializador Seguro y Filtro de Propiedades con JSON',
+      title: 'Reto 6: Conversor y Validador de Datos con JSON y Tipos Primitivos',
       difficulty: 'Avanzado',
       topicTag: 'Objeto Nativo JSON',
       type: 'variable',
-      targetVars: ['jsonFiltrado', 'clavesExcluidasContadas', 'objetoRecuperado'],
-      instructions: `La serialización de datos con <code>JSON.stringify()</code> admite un segundo parámetro opcional denominado <em>replacer</em> que permite transformar o excluir propiedades antes de emitir la cadena JSON:
+      targetVars: ['esJsonValido', 'valorDeserializado', 'tipoDatoDetectado', 'cadenaReserializada'],
+      instructions: `El objeto nativo <code>JSON</code> permite serializar y deserializar información con comprobación estricta de sintaxis mediante <code>JSON.parse()</code> y <code>JSON.stringify()</code>:
       <ul>
-        <li>Dada la variable <code>objetoUsuario</code> y el array de nombres de propiedades prohibidas <code>clavesProhibidas</code> (ej: <code>["password", "token", "apiKey"]</code>).</li>
-        <li>Serializa <code>objetoUsuario</code> a JSON utilizando <code>JSON.stringify()</code> junto con una función <em>replacer</em>:
+        <li>Dada la variable de entrada <code>cadenaJson</code> (cadena de texto con un valor en formato JSON o potencialmente mal formada).</li>
+        <li>Utiliza un bloque de control <code>try / catch</code> para intentar parsear la cadena con <code>JSON.parse(cadenaJson)</code>:</li>
+        <li>Si el parseo tiene éxito (JSON sintácticamente válido):
           <ul>
-            <li>Si el nombre de la clave examinada está incluido en <code>clavesProhibidas</code>, la función debe devolver <code>undefined</code> para omitir la clave por completo del JSON.</li>
-            <li>En caso contrario, devuelve el valor original.</li>
+            <li>Asigna a <code>esJsonValido</code> el booleano <code>true</code>.</li>
+            <li>Guarda el resultado parseado en <code>valorDeserializado</code>.</li>
+            <li>Asigna a <code>tipoDatoDetectado</code> el tipo de dato obtenido usando <code>typeof valorDeserializado</code>.</li>
+            <li>Vuelve a serializar <code>valorDeserializado</code> a cadena con <code>JSON.stringify()</code> y guárdalo en <code>cadenaReserializada</code>.</li>
           </ul>
         </li>
-        <li>Almacena la cadena JSON resultante en <code>jsonFiltrado</code>.</li>
-        <li>Cuenta cuántas propiedades del objeto original fueron excluidas y guárdalo en <code>clavesExcluidasContadas</code>.</li>
-        <li>Deserializa <code>jsonFiltrado</code> utilizando <code>JSON.parse()</code> y almacena el nuevo objeto seguro en <code>objetoRecuperado</code>.</li>
+        <li>Si se produce un error de sintaxis en <code>JSON.parse()</code> (capturado en el bloque <code>catch</code>):
+          <ul>
+            <li>Asigna a <code>esJsonValido</code> el booleano <code>false</code>.</li>
+            <li>Asigna a <code>valorDeserializado</code> el valor <code>null</code>.</li>
+            <li>Asigna a <code>tipoDatoDetectado</code> la cadena <code>"error"</code>.</li>
+            <li>Asigna a <code>cadenaReserializada</code> una cadena vacía <code>""</code>.</li>
+          </ul>
+        </li>
       </ul>`,
-      starterCode: `// Variables de entrada:
-let objetoUsuario = {
-  id: 101,
-  username: "alumnodaw",
-  password: "SuperSecret123!",
-  email: "alumno@fp.es",
-  token: "eyJhbGciOi...",
-  activo: true
-};
-let clavesProhibidas = ["password", "token"];
+      starterCode: `// Variable de entrada (cadena JSON a evaluar):
+let cadenaJson = "150.75";
 
 // Variables de resultado:
-let jsonFiltrado = "";
-let clavesExcluidasContadas = 0;
-let objetoRecuperado = {};
+let esJsonValido = false;
+let valorDeserializado = null;
+let tipoDatoDetectado = "";
+let cadenaReserializada = "";
 
-// TODO: Serializa con función replacer omitiendo claves prohibidas y reconstruye:
+// TODO: Evalúa cadenaJson con JSON.parse dentro de un bloque try / catch:
 
 
-console.log("JSON seguro:", jsonFiltrado);
-console.log("Claves excluidas:", clavesExcluidasContadas);
-console.log("Objeto seguro reconstruido:", objetoRecuperado);`,
-      hint: 'La función replacer recibe (key, value). Si clavesProhibidas.includes(key) incrementa el contador y retorna undefined; si no, retorna value.',
+console.log("¿Es JSON válido?:", esJsonValido);
+console.log("Valor deserializado:", valorDeserializado, "| Tipo:", tipoDatoDetectado);
+console.log("Cadena reserializada:", cadenaReserializada);`,
+      hint: 'Envuelve JSON.parse(cadenaJson) dentro de un bloque try. En caso de error, el flujo pasará al bloque catch donde debes asignar false, null, "error" y "".',
       tests: [
         {
-          name: 'Filtra password y token dejando intactas las propiedades seguras',
-          inputs: {
-            objetoUsuario: { id: 101, username: "alumnodaw", password: "123", email: "a@fp.es", token: "tok" },
-            clavesProhibidas: ["password", "token"]
-          },
+          name: 'Procesa correctamente un número decimal en JSON',
+          inputs: { cadenaJson: "150.75" },
           expected: {
-            jsonFiltrado: '{"id":101,"username":"alumnodaw","email":"a@fp.es"}',
-            clavesExcluidasContadas: 2,
-            objetoRecuperado: { id: 101, username: "alumnodaw", email: "a@fp.es" }
+            esJsonValido: true,
+            valorDeserializado: 150.75,
+            tipoDatoDetectado: "number",
+            cadenaReserializada: "150.75"
           }
         },
         {
-          name: 'Si no hay claves prohibidas coincidentes, conserva todas las propiedades',
-          inputs: {
-            objetoUsuario: { codigo: "0612", modulo: "DAW" },
-            clavesProhibidas: ["secreto", "password"]
-          },
+          name: 'Procesa correctamente un valor booleano en JSON',
+          inputs: { cadenaJson: "true" },
           expected: {
-            jsonFiltrado: '{"codigo":"0612","modulo":"DAW"}',
-            clavesExcluidasContadas: 0,
-            objetoRecuperado: { codigo: "0612", modulo: "DAW" }
+            esJsonValido: true,
+            valorDeserializado: true,
+            tipoDatoDetectado: "boolean",
+            cadenaReserializada: "true"
           }
         },
         {
-          name: 'Filtra clave sensible apiKey única',
-          inputs: {
-            objetoUsuario: { servicio: "OpenWeather", apiKey: "xyz-987", unidades: "metric" },
-            clavesProhibidas: ["apiKey"]
-          },
+          name: 'Procesa una cadena de texto válida con comillas en JSON',
+          inputs: { cadenaJson: '"DAW Cliente"' },
           expected: {
-            jsonFiltrado: '{"servicio":"OpenWeather","unidades":"metric"}',
-            clavesExcluidasContadas: 1,
-            objetoRecuperado: { servicio: "OpenWeather", unidades: "metric" }
+            esJsonValido: true,
+            valorDeserializado: "DAW Cliente",
+            tipoDatoDetectado: "string",
+            cadenaReserializada: '"DAW Cliente"'
           }
         },
         {
-          name: 'Maneja objeto vacío sin errores',
-          inputs: {
-            objetoUsuario: {},
-            clavesProhibidas: ["token"]
-          },
+          name: 'Captura con catch un texto no válido en formato JSON',
+          inputs: { cadenaJson: "texto_invalido_sin_comillas" },
           expected: {
-            jsonFiltrado: '{}',
-            clavesExcluidasContadas: 0,
-            objetoRecuperado: {}
+            esJsonValido: false,
+            valorDeserializado: null,
+            tipoDatoDetectado: "error",
+            cadenaReserializada: ""
           }
         }
       ]
@@ -1756,93 +1735,113 @@ console.log("Objeto seguro reconstruido:", objetoRecuperado);`,
 
     {
       id: 'challenge-ra3-7',
-      title: 'Reto 7: Gestor de Preferencias y Carrito con Web Storage y Serialización JSON',
+      title: 'Reto 7: Gestor de Persistencia Segura con Web Storage y JSON',
       difficulty: 'Medio',
       topicTag: 'BOM: Web Storage (localStorage, sessionStorage) y JSON',
       type: 'variable',
-      targetVars: ['jsonSerializado', 'recuperado', 'tipoDatoRecuperado', 'existeClave'],
-      instructions: `La persistencia en cliente con Web Storage (localStorage y sessionStorage) requiere serializar objetos y arrays mediante <code>JSON.stringify()</code> para no corromper la información en <code>"[object Object]"</code>:
+      targetVars: ['cadenaAlmacenada', 'existeClave', 'valorRecuperado', 'tipoRecuperado', 'fueEliminadoCorrectamente'],
+      instructions: `La persistencia en cliente con Web Storage (localStorage y sessionStorage) requiere almacenar cadenas de texto y convertir o serializar los tipos con <code>JSON.stringify()</code> y <code>JSON.parse()</code>:
       <ul>
         <li>Dadas las variables de entrada:
           <ul>
-            <li><code>clave</code>: Nombre o clave bajo la que persistir (string).</li>
-            <li><code>datos</code>: Objeto o estructura de datos JavaScript a guardar.</li>
+            <li><code>nombreClave</code>: Nombre o identificador bajo el que persistir (string).</li>
+            <li><code>valorAGuardar</code>: Valor primitivo a guardar (number, boolean o string).</li>
             <li><code>usarSession</code>: Booleano que indica el almacén de destino (<code>true</code> para <code>sessionStorage</code>, <code>false</code> para <code>localStorage</code>).</li>
           </ul>
         </li>
         <li>Selecciona el almacén correspondiente (<code>sessionStorage</code> si <code>usarSession</code> es true, o <code>localStorage</code> en caso contrario).</li>
-        <li>Serializa el objeto <code>datos</code> a formato JSON y guárdalo en la variable <code>jsonSerializado</code>.</li>
-        <li>Guarda la cadena <code>jsonSerializado</code> en el almacén seleccionado bajo la <code>clave</code> indicada usando <code>storage.setItem()</code>.</li>
-        <li>Verifica si la clave existe en el almacén mediante <code>storage.getItem(clave) !== null</code> y asigna el resultado a <code>existeClave</code>.</li>
-        <li>Recupera el texto almacenado con <code>storage.getItem(clave)</code>, parsea el resultado con <code>JSON.parse()</code> y asígnalo a <code>recuperado</code>.</li>
-        <li>Asigna a <code>tipoDatoRecuperado</code> el tipo devuelto por <code>typeof recuperado</code>.</li>
+        <li>Serializa <code>valorAGuardar</code> a formato JSON con <code>JSON.stringify()</code> y guárdalo en la variable <code>cadenaAlmacenada</code>.</li>
+        <li>Guarda la cadena <code>cadenaAlmacenada</code> en el almacén seleccionado bajo la clave <code>nombreClave</code> usando <code>storage.setItem()</code>.</li>
+        <li>Verifica si la clave existe en el almacén mediante <code>storage.getItem(nombreClave) !== null</code> y asigna el resultado a <code>existeClave</code>.</li>
+        <li>Lee el valor persistido con <code>storage.getItem(nombreClave)</code>, deserialízalo con <code>JSON.parse()</code> y guárdalo en <code>valorRecuperado</code>.</li>
+        <li>Asigna a <code>tipoRecuperado</code> el tipo devuelto por <code>typeof valorRecuperado</code>.</li>
+        <li>Elimina la clave del almacén con <code>storage.removeItem(nombreClave)</code> para liberar recursos.</li>
+        <li>Verifica que la clave ha sido eliminada con <code>storage.getItem(nombreClave) === null</code> y asigna este booleano a <code>fueEliminadoCorrectamente</code>.</li>
       </ul>`,
       starterCode: `// Variables de entrada:
-let clave = "preferencias_docente";
-let datos = { usuario: "Raúl", tema: "dark", modulos: ["DWEC", "DAW"] };
+let nombreClave = "nivel_volumen";
+let valorAGuardar = 75;
 let usarSession = false;
 
 // Variables de resultado:
-let jsonSerializado = "";
-let recuperado = null;
-let tipoDatoRecuperado = "";
+let cadenaAlmacenada = "";
 let existeClave = false;
+let valorRecuperado = null;
+let tipoRecuperado = "";
+let fueEliminadoCorrectamente = false;
 
 // TODO:
-// 1. Selecciona sessionStorage si usarSession es true, de lo contrario localStorage.
-// 2. Serializa 'datos' con JSON.stringify() en 'jsonSerializado'.
-// 3. Guarda 'jsonSerializado' en el storage seleccionado bajo la 'clave'.
-// 4. Comprueba con storage.getItem(clave) !== null y asígnalo a 'existeClave'.
-// 5. Lee el valor con storage.getItem(clave), parsea con JSON.parse() y guárdalo en 'recuperado'.
-// 6. Asigna 'typeof recuperado' a 'tipoDatoRecuperado'.
+// 1. Selecciona sessionStorage o localStorage según usarSession.
+// 2. Serializa valorAGuardar con JSON.stringify() en cadenaAlmacenada y guárdalo con setItem.
+// 3. Comprueba existencia (!== null) en existeClave.
+// 4. Lee con getItem, parsea con JSON.parse en valorRecuperado y extrae typeof en tipoRecuperado.
+// 5. Elimina con removeItem y comprueba que getItem sea null en fueEliminadoCorrectamente.
 
 
-console.log("JSON serializado:", jsonSerializado);
+console.log("Cadena almacenada:", cadenaAlmacenada);
 console.log("¿Existe clave en Storage?:", existeClave);
-console.log("Objeto recuperado:", recuperado);
-console.log("Tipo:", tipoDatoRecuperado);`,
-      hint: 'Define const storage = usarSession ? sessionStorage : localStorage; luego usa JSON.stringify(datos) para setItem, y JSON.parse(storage.getItem(clave)) para recuperarlo.',
+console.log("Valor recuperado:", valorRecuperado, "| Tipo:", tipoRecuperado);
+console.log("¿Eliminado correctamente?:", fueEliminadoCorrectamente);`,
+      hint: 'Define const storage = usarSession ? sessionStorage : localStorage; luego usa storage.setItem(nombreClave, JSON.stringify(valorAGuardar)), storage.getItem(nombreClave) y storage.removeItem(nombreClave).',
       tests: [
         {
-          name: 'Almacena y recupera preferencias estructuradas en localStorage',
+          name: 'Almacena y recupera un número en localStorage preservando su tipo number',
           inputs: {
-            clave: "user_prefs",
-            datos: { tema: "dark", fontSize: 16, modulos: ["DWEC", "DAW"] },
+            nombreClave: "nivel_volumen",
+            valorAGuardar: 75,
             usarSession: false
           },
           expected: {
-            jsonSerializado: '{"tema":"dark","fontSize":16,"modulos":["DWEC","DAW"]}',
-            recuperado: { tema: "dark", fontSize: 16, modulos: ["DWEC", "DAW"] },
-            tipoDatoRecuperado: "object",
-            existeClave: true
+            cadenaAlmacenada: "75",
+            existeClave: true,
+            valorRecuperado: 75,
+            tipoRecuperado: "number",
+            fueEliminadoCorrectamente: true
           }
         },
         {
-          name: 'Almacena token y expiración en sessionStorage',
+          name: 'Almacena y recupera una cadena de texto en sessionStorage',
           inputs: {
-            clave: "auth_token",
-            datos: { token: "jwt-xyz-789", expira: 1726000000 },
+            nombreClave: "token_temporal",
+            valorAGuardar: "tok-abc-123",
             usarSession: true
           },
           expected: {
-            jsonSerializado: '{"token":"jwt-xyz-789","expira":1726000000}',
-            recuperado: { token: "jwt-xyz-789", expira: 1726000000 },
-            tipoDatoRecuperado: "object",
-            existeClave: true
+            cadenaAlmacenada: '"tok-abc-123"',
+            existeClave: true,
+            valorRecuperado: "tok-abc-123",
+            tipoRecuperado: "string",
+            fueEliminadoCorrectamente: true
           }
         },
         {
-          name: 'Preserva arrays complejos de elementos de carrito',
+          name: 'Almacena un booleano en localStorage y verifica su tipo booleano',
           inputs: {
-            clave: "carrito_compra",
-            datos: [{ item: "Portátil", precio: 850 }, { item: "Ratón", precio: 25 }],
+            nombreClave: "modo_noche",
+            valorAGuardar: true,
             usarSession: false
           },
           expected: {
-            jsonSerializado: '[{"item":"Portátil","precio":850},{"item":"Ratón","precio":25}]',
-            recuperado: [{ item: "Portátil", precio: 850 }, { item: "Ratón", precio: 25 }],
-            tipoDatoRecuperado: "object",
-            existeClave: true
+            cadenaAlmacenada: "true",
+            existeClave: true,
+            valorRecuperado: true,
+            tipoRecuperado: "boolean",
+            fueEliminadoCorrectamente: true
+          }
+        },
+        {
+          name: 'Almacena el número cero en sessionStorage preservando tipo y valor',
+          inputs: {
+            nombreClave: "contador_visitas",
+            valorAGuardar: 0,
+            usarSession: true
+          },
+          expected: {
+            cadenaAlmacenada: "0",
+            existeClave: true,
+            valorRecuperado: 0,
+            tipoRecuperado: "number",
+            fueEliminadoCorrectamente: true
           }
         }
       ]
@@ -1854,65 +1853,64 @@ console.log("Tipo:", tipoDatoRecuperado);`,
       difficulty: 'Avanzado',
       topicTag: 'BOM Integral (Screen, Location, Navigator)',
       type: 'variable',
-      targetVars: ['perfilCliente', 'puntuacionModernidad'],
-      instructions: `Como proyecto integrador del Resultado de Aprendizaje 3, construye un diagnosticador de capacidades del cliente web a partir de los subobjetos del BOM:
+      targetVars: ['tipoDispositivo', 'resolucionPantalla', 'orientacionPantalla', 'idiomaPrincipal', 'protocoloSeguro', 'puntuacionModernidad'],
+      instructions: `Como proyecto integrador del Resultado de Aprendizaje 3, construye un diagnosticador de capacidades del cliente web analizando el entorno BOM mediante variables independientes:
       <ul>
-        <li>Dadas las entradas que simulan los datos del entorno: <code>anchoPantalla</code>, <code>altoPantalla</code>, <code>urlNavegador</code>, <code>idiomaNavegador</code> y <code>esConexionSegura</code>.</li>
-        <li>Genera en <code>perfilCliente</code> un objeto con las siguientes propiedades calculadas:
+        <li>Dadas las entradas que simulan los datos del entorno: <code>anchoPantalla</code>, <code>altoPantalla</code>, <code>idiomaNavegador</code> y <code>esConexionSegura</code>.</li>
+        <li>Calcula y asigna las siguientes variables de resultado:
           <ul>
             <li><code>tipoDispositivo</code>: <code>"movil"</code> si <code>anchoPantalla &lt; 768</code>, <code>"tablet"</code> si <code>anchoPantalla &gt;= 768 && anchoPantalla &lt; 1024</code>, o <code>"escritorio"</code> si es mayor o igual a 1024.</li>
-            <li><code>resolucion</code>: Cadena formateada <code>"\${anchoPantalla}x\${altoPantalla}"</code>.</li>
-            <li><code>orientacion</code>: <code>"horizontal"</code> si <code>anchoPantalla &gt;= altoPantalla</code>, o <code>"vertical"</code> si el alto supera al ancho.</li>
-            <li><code>idiomaPrincipal</code>: Los 2 primeros caracteres en minúsculas de <code>idiomaNavegador</code> (ej: <code>"es"</code> de <code>"es-ES"</code>).</li>
-            <li><code>esHttps</code>: Booleano exactamente igual a <code>esConexionSegura</code>.</li>
-            <li><code>protocolo</code>: Si <code>esConexionSegura</code> es <code>true</code> asigna <code>"https:"</code>, de lo contrario <code>"http:"</code>.</li>
+            <li><code>resolucionPantalla</code>: Cadena formateada <code>"\${anchoPantalla}x\${altoPantalla}"</code> (ej: <code>"1920x1080"</code>).</li>
+            <li><code>orientacionPantalla</code>: <code>"horizontal"</code> si <code>anchoPantalla &gt;= altoPantalla</code>, o <code>"vertical"</code> si el alto supera al ancho.</li>
+            <li><code>idiomaPrincipal</code>: Los 2 primeros caracteres en minúsculas de <code>idiomaNavegador</code> extraídos con <code>slice(0, 2).toLowerCase()</code> (ej: <code>"es"</code> de <code>"es-ES"</code>).</li>
+            <li><code>protocoloSeguro</code>: Si <code>esConexionSegura</code> es <code>true</code> asigna <code>"https:"</code>, de lo contrario <code>"http:"</code>.</li>
           </ul>
         </li>
         <li>Calcula una <code>puntuacionModernidad</code> numérica (de 0 a 100):
           <ul>
-            <li>Base inicial: 50 puntos.</li>
+            <li>Puntuación base inicial: 50 puntos.</li>
             <li>Suma 25 puntos si <code>esConexionSegura</code> es <code>true</code>.</li>
             <li>Suma 15 puntos si <code>anchoPantalla &gt;= 1920</code> (pantalla Full HD o superior).</li>
-            <li>Suma 10 puntos si el idioma contiene guión separador regional (ej: <code>"es-ES"</code>).</li>
+            <li>Suma 10 puntos si el idioma contiene guión separador regional (ej: comprueba si <code>idiomaNavegador.includes("-")</code> es <code>true</code>).</li>
           </ul>
         </li>
       </ul>`,
       starterCode: `// Variables de entrada que simulan el entorno BOM:
 let anchoPantalla = 1920;
 let altoPantalla = 1080;
-let urlNavegador = "https://aulavirtual.fp.es/dashboard";
 let idiomaNavegador = "es-ES";
 let esConexionSegura = true;
 
 // Variables de resultado:
-let perfilCliente = {};
+let tipoDispositivo = "";
+let resolucionPantalla = "";
+let orientacionPantalla = "";
+let idiomaPrincipal = "";
+let protocoloSeguro = "";
 let puntuacionModernidad = 0;
 
-// TODO: Construye el objeto perfilCliente y calcula puntuacionModernidad:
+// TODO: Calcula cada variable del diagnóstico BOM y la puntuacionModernidad:
 
 
-console.log("Perfil del cliente BOM generado:", perfilCliente);
-console.log("Puntuación de modernidad:", puntuacionModernidad);`,
-      hint: 'Usa condicionales para tipoDispositivo (móvil < 768, tablet 768-1023, escritorio >= 1024) y calcula la puntuación acumulando sobre 50 con las condiciones indicadas.',
+console.log("Dispositivo:", tipoDispositivo, "| Resolución:", resolucionPantalla);
+console.log("Orientación:", orientacionPantalla, "| Idioma:", idiomaPrincipal);
+console.log("Protocolo:", protocoloSeguro, "| Puntuación:", puntuacionModernidad);`,
+      hint: 'Usa condicionales if/else para clasificar tipoDispositivo segun anchoPantalla, interpola resolucionPantalla con template literals, y suma los puntos sobre 50 evaluando las condiciones.',
       tests: [
         {
           name: 'Entorno de escritorio Full HD seguro con idioma regional obtiene 100 puntos',
           inputs: {
             anchoPantalla: 1920,
             altoPantalla: 1080,
-            urlNavegador: "https://campus.es",
             idiomaNavegador: "es-ES",
             esConexionSegura: true
           },
           expected: {
-            perfilCliente: {
-              tipoDispositivo: "escritorio",
-              resolucion: "1920x1080",
-              orientacion: "horizontal",
-              idiomaPrincipal: "es",
-              esHttps: true,
-              protocolo: "https:"
-            },
+            tipoDispositivo: "escritorio",
+            resolucionPantalla: "1920x1080",
+            orientacionPantalla: "horizontal",
+            idiomaPrincipal: "es",
+            protocoloSeguro: "https:",
             puntuacionModernidad: 100
           }
         },
@@ -1921,20 +1919,16 @@ console.log("Puntuación de modernidad:", puntuacionModernidad);`,
           inputs: {
             anchoPantalla: 390,
             altoPantalla: 844,
-            urlNavegador: "http://prueba.local",
             idiomaNavegador: "en-US",
             esConexionSegura: false
           },
           expected: {
-            perfilCliente: {
-              tipoDispositivo: "movil",
-              resolucion: "390x844",
-              orientacion: "vertical",
-              idiomaPrincipal: "en",
-              esHttps: false,
-              protocolo: "http:"
-            },
-            puntuacionModernidad: 60 // 50 base + 0 https + 0 resolucion + 10 idioma regional
+            tipoDispositivo: "movil",
+            resolucionPantalla: "390x844",
+            orientacionPantalla: "vertical",
+            idiomaPrincipal: "en",
+            protocoloSeguro: "http:",
+            puntuacionModernidad: 60
           }
         },
         {
@@ -1942,40 +1936,32 @@ console.log("Puntuación de modernidad:", puntuacionModernidad);`,
           inputs: {
             anchoPantalla: 820,
             altoPantalla: 600,
-            urlNavegador: "https://plataforma.edu",
             idiomaNavegador: "fr",
             esConexionSegura: true
           },
           expected: {
-            perfilCliente: {
-              tipoDispositivo: "tablet",
-              resolucion: "820x600",
-              orientacion: "horizontal",
-              idiomaPrincipal: "fr",
-              esHttps: true,
-              protocolo: "https:"
-            },
-            puntuacionModernidad: 75 // 50 base + 25 https + 0 res + 0 idioma
+            tipoDispositivo: "tablet",
+            resolucionPantalla: "820x600",
+            orientacionPantalla: "horizontal",
+            idiomaPrincipal: "fr",
+            protocoloSeguro: "https:",
+            puntuacionModernidad: 75
           }
         },
         {
-          name: 'Monitor ultrawide 4K (2560x1440) seguro',
+          name: 'Monitor ultrawide 4K (2560x1440) seguro con idioma regional',
           inputs: {
             anchoPantalla: 2560,
             altoPantalla: 1440,
-            urlNavegador: "https://lab.es",
             idiomaNavegador: "de-DE",
             esConexionSegura: true
           },
           expected: {
-            perfilCliente: {
-              tipoDispositivo: "escritorio",
-              resolucion: "2560x1440",
-              orientacion: "horizontal",
-              idiomaPrincipal: "de",
-              esHttps: true,
-              protocolo: "https:"
-            },
+            tipoDispositivo: "escritorio",
+            resolucionPantalla: "2560x1440",
+            orientacionPantalla: "horizontal",
+            idiomaPrincipal: "de",
+            protocoloSeguro: "https:",
             puntuacionModernidad: 100
           }
         }

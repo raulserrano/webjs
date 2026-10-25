@@ -1,0 +1,26 @@
+## PARTE DE TEORIA Y EJEMPLOS (RA3)
+
+# En Apartado 3.1: Sustituido el Ejemplo 1 (que utilizaba setInterval con función flecha callback) por un ejemplo de inspección directa de propiedades del objeto global window (innerWidth, innerHeight, outerWidth, outerHeight, scrollX, scrollY, closed, name) sin funciones.
+# En Apartado 3.3: Sustituido el Ejemplo 3 (que declaraba la función simularOperacionMatricula y devolvía objetos con atributos de usuario) por un flujo condicional directo con prompt y confirm gestionando entradas y cancelaciones sin funciones ni objetos.
+# En Apartado 3.4: Eliminada la función sonIgualesFlotantes del Ejemplo 4, realizando la comparación de coma flotante con Math.abs y Number.EPSILON de forma directa mediante variables.
+# En Apartado 3.5: Eliminado el uso de .sort() con funciones flecha en la teoría y en el Ejemplo 5 para la demostración de localeCompare, comparando cadenas de texto directamente con variables y condicionales.
+# En Apartado 3.8: 
+  - En teoría, eliminada la declaración de objeto usuario con atributos y la función obtenerSesionSegura, sustituyéndola por persistencia y parseo de tipos con try/catch.
+  - Eliminado addEventListener con función flecha para el evento storage, explicando su comportamiento de forma conceptual.
+  - En Callout, aclarada la persistencia textual de Web Storage y la conversión de tipos.
+  - En Ejemplo 8, eliminado el objeto StorageService con métodos y el objeto perfilAlumno, sustituyéndolos por un flujo procedimental con localStorage, conversiones de tipos y JSON.stringify/JSON.parse.
+
+## CUESTIONES DE AUTOEVALUACIÓN (RA3)
+
+# Cuestión 4: Eliminada la llamada a setTimeout con función flecha en el fragmento de código, centrando la pregunta en el bloqueo síncrono del hilo principal (UI thread) que provocan alert() y prompt().
+# Cuestión 12: Eliminado el objeto con métodos y funciones de usuario (calcular: function), sustituyéndola por una cuestión sobre la serialización y deserialización de tipos primitivos con JSON.stringify y JSON.parse (typeof serializado y typeof deserializado).
+# Cuestión 14: Eliminada la referencia a un objeto alumno con atributos personalizados al guardar en localStorage, sustituyéndola por el comportamiento de coerción textual automática de Web Storage al guardar un número (localStorage.setItem("puntuacion", 100)) y qué devuelve getItem().
+
+## RETOS DE CÓDIGO (RA3)
+
+# Reto 1 (URLSearchParams): Sustituida la construcción de un objeto con atributos dinámicos (parametrosExtraidos = {}) por la consulta de existencia (has), extracción del valor (get) y conteo del total de parámetros mediante variables independientes (existeParametro, valorParametro, totalParametros).
+# Reto 2 (Math): Sustituido el array de tiradasGeneradas por el cálculo acumulado de sumaTotal, mediaAritmetica, valorMinimo y valorMaximo usando Math.floor, Math.random, Math.min y Math.max en un bucle for, sin requerir arrays.
+# Reto 3 (Date): Adaptada la sugerencia de la pista para usar un bloque switch (visto en RA2) para los días de la semana según getDay() en lugar de un array.
+# Reto 6 (JSON): Rediseñado para no requerir un objeto de usuario ni una función replacer con callback. Ahora evalúa la validación y conversión de datos en formato JSON mediante try / catch, JSON.parse y JSON.stringify con variables primitivas (esJsonValido, valorDeserializado, tipoDatoDetectado, cadenaReserializada).
+# Reto 7 (Web Storage y JSON): Rediseñado para persistir valores primitivos (números, booleanos, textos) y validar su preservación de tipo mediante typeof, comprobando existencia, borrado y limpieza con variables independientes sin objetos complejos de usuario.
+# Reto 8 (Mini-Proyecto BOM Profiler): Desglosado el objeto con atributos declarados por el usuario (perfilCliente = {}) en variables diagnósticas independientes de tipo primitivo (tipoDispositivo, resolucionPantalla, orientacionPantalla, idiomaPrincipal, protocoloSeguro, puntuacionModernidad) evaluando las capacidades del BOM con condicionales y métodos de String.

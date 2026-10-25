@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tarea para DWEC02 - RA2: Programación con JavaScript (Tienda Online)</title>
+    <style>
+
+    </style>
+</head>
+
+<body>
+
+    <div id="main">
+        <div class="node">
+            <div class="nodeDecoration">
+                <h1 class="nodeTitle">Tarea para DWEC02: Programación Básica en JavaScript (Gestión de Tienda Web)</h1>
+                <div class="meta-badges">
+                    <span class="meta-badge highlight">Módulo: DWEC (0612)</span>
+                    <span class="meta-badge">Resultado de Aprendizaje: RA2</span>
+                    <span class="meta-badge">Ciclo: DAW (Grado Superior)</span>
+                    <span class="meta-badge">Temática: Comercio Electrónico</span>
+                    <span class="meta-badge">Puntuación Total: 10 Puntos</span>
+                </div>
+            </div>
+
+            <div id="id0" class="FreeTextfpdIdevice">
+                <div class="iDevice emphasis0">
+                    <div id="ta0_77" class="block" style="display: block;">
+                        <table class="tabla"
+                            summary="En esta tabla se detallan los diferentes aspectos a tener en cuenta a la hora de realizar la tarea de esta unidad (enunciados de los 4 ejercicios temáticos de tienda con prompt y document.write, criterios de puntuación detallados, recursos necesarios, consejos y recomendaciones técnicas e indicaciones de entrega).">
+                            <caption>Detalles de la tarea de esta unidad: Sintaxis, Operadores, Decisiones y Bucles en
+                                JavaScript (RA2)</caption>
+                            <tbody>
+                                <!-- SECCIÓN: ENUNCIADO -->
+                                <tr>
+                                    <th id="enunciado">Enunciado de la Tarea.</th>
+                                </tr>
+                                <tr>
+                                    <td headers="enunciado">
+                                        <div class="intro-banner">
+                                            <strong>Contexto Profesional y Metodología:</strong><br>
+                                            Has sido incorporado al departamento de desarrollo front-end de la tienda
+                                            online de informática <strong>"ElectroTech"</strong>. Tu misión consiste en
+                                            implementar <strong>4 scripts interactivos independientes en
+                                                HTML/JavaScript</strong> para digitalizar procesos clave del comercio:
+                                            cálculo de pedidos con descuentos, facturación con tipos de IVA y stock,
+                                            caja registradora acumulativa (TPV) y catálogo de escalado de precios por
+                                            lotes.<br><br>
+                                            <strong>Requisitos Técnicos Globales:</strong>
+                                            <ul class="sub-list">
+                                                <li>Para lograr la máxima interactividad, solicita los datos de entrada
+                                                    al usuario mediante <strong><code>prompt()</code></strong> y alertas
+                                                    de advertencia con <strong><code>alert()</code></strong> cuando
+                                                    proceda.</li>
+                                                <li>Escribe y formatea los resultados visuales directamente sobre la
+                                                    página web mediante <strong><code>document.write()</code></strong>,
+                                                    utilizando etiquetas HTML semánticas (encabezados, párrafos, tablas
+                                                    o contenedores).</li>
+                                                <li>Todos los scripts deben iniciar con la directiva
+                                                    <strong><code>"use strict";</code></strong> para garantizar una
+                                                    programación profesional libre de errores silenciosos.</li>
+                                                <li>Declara todas las variables mediante
+                                                    <strong><code>let</code></strong> y
+                                                    <strong><code>const</code></strong> (queda terminantemente prohibido
+                                                    el uso de <code>var</code>).</li>
+                                                <li>Valida siempre las entradas numéricas comprobando que no sean
+                                                    valores vacíos, nulos o no numéricos mediante la función
+                                                    <strong><code>isNaN()</code></strong> antes de operar.</li>
+                                            </ul>
+                                        </div>
+
+                                        <!-- EJERCICIO 1 -->
+                                        <div class="exercise-card">
+                                            <div class="exercise-header">
+                                                <span class="exercise-title">
+                                                    🛒 Ejercicio 1: Calculadora de Venta de Artículo con Descuento por
+                                                    Volumen y Ticket de Compra
+                                                </span>
+                                                <span class="exercise-score">2.5 Puntos</span>
+                                            </div>
+                                            <div class="exercise-objective">
+                                                <strong>Contenidos RA2 Evaluados:</strong> Variables primitivas,
+                                                conversión explícita de tipos (<code class="code-tag">parseFloat</code>
+                                                / <code class="code-tag">Number</code>), validación con <code
+                                                    class="code-tag">isNaN()</code>, operadores aritméticos, estructura
+                                                condicional <code class="code-tag">if / else if / else</code> y salida
+                                                estructurada con <code class="code-tag">document.write()</code>.
+                                            </div>
+                                            <ul class="exercise-steps">
+                                                <li>
+                                                    <strong>Entrada interactiva de datos:</strong> Crea un archivo
+                                                    llamado <code>ejercicio1.html</code> que solicite sucesivamente al
+                                                    usuario mediante <code>prompt()</code>:
+                                                    <ul class="sub-list">
+                                                        <li>El <strong>nombre o descripción del producto</strong> (ej:
+                                                            <em>"Auriculares Bluetooth Pro"</em>).</li>
+                                                        <li>El <strong>precio unitario en euros</strong> (ej:
+                                                            <em>"25.50"</em>).</li>
+                                                        <li>La <strong>cantidad de unidades compradas</strong> (ej:
+                                                            <em>"4"</em>).</li>
+                                                    </ul>
+                                                </li>
+                                                <li>
+                                                    <strong>Validación obligatoria de datos:</strong>
+                                                    <ul class="sub-list">
+                                                        <li>Comprueba que el nombre del producto no esté vacío ni se
+                                                            haya cancelado el diálogo.</li>
+                                                        <li>Convierte el precio a número decimal y las unidades a número
+                                                            entero. Comprueba mediante <code>isNaN()</code> que ambos
+                                                            sean números válidos y estrictamente mayores que cero
+                                                            (<code>&gt; 0</code>).</li>
+                                                        <li>Si se detecta un error en cualquiera de los datos, imprime
+                                                            mediante <code>document.write()</code> un mensaje de error
+                                                            destacado en color rojo indicando con precisión el fallo y
+                                                            finaliza el script sin realizar cálculos erróneos.</li>
+                                                    </ul>
+                                                </li>
+                                                <li>
+                                                    <strong>Cálculo de importes y descuentos escalonados:</strong>
+                                                    <ul class="sub-list">
+                                                        <li>Calcula el <strong>subtotal bruto</strong>:
+                                                            <code>precioUnitario * unidades</code>.</li>
+                                                        <li>Determina el porcentaje de descuento aplicando una
+                                                            estructura condicional <code>if / else if / else</code>
+                                                            según las unidades adquiridas:
+                                                            <ul class="sub-list">
+                                                                <li><strong>Menos de 3 unidades:</strong> 0% de
+                                                                    descuento (sin descuento).</li>
+                                                                <li><strong>De 3 a 5 unidades</strong> (inclusive): 10%
+                                                                    de descuento sobre el subtotal.</li>
+                                                                <li><strong>Más de 5 unidades:</strong> 20% de descuento
+                                                                    sobre el subtotal.</li>
+                                                            </ul>
+                                                        </li>
+                                                        <li>Calcula el <strong>importe descontado en euros</strong> y el
+                                                            <strong>total final a pagar</strong>:
+                                                            <code>subtotal - importeDescuento</code>.</li>
+                                                    </ul>
+                                                </li>
+                                                <li>
+                                                    <strong>Salida visual del ticket con
+                                                        <code>document.write()</code>:</strong>
+                                                    Genera en el documento HTML un ticket formateado que contenga:
+                                                    <div class="mockup-output">
+                                                        <div class="mockup-output-title">Ejemplo de salida esperada en
+                                                            la página:</div>
+                                                        <h3>🧾 ElectroTech - Resumen de Ticket</h3>
+                                                        <p><strong>Artículo:</strong> Auriculares Bluetooth Pro</p>
+                                                        <p><strong>Precio unitario:</strong> 25.50 € |
+                                                            <strong>Unidades:</strong> 4</p>
+                                                        <p><strong>Subtotal bruto:</strong> 102.00 €</p>
+                                                        <p><strong>Descuento aplicado:</strong> 10% (-10.20 €)</p>
+                                                        <p style="font-size: 1.1em; color: #1e3a8a;"><strong>TOTAL A
+                                                                PAGAR: 91.80 €</strong></p>
+                                                    </div>
+                                                </li>
+                                            </ul>
+                                        </div>
+
+                                        <!-- EJERCICIO 2 -->
+                                        <div class="exercise-card">
+                                            <div class="exercise-header">
+                                                <span class="exercise-title">
+                                                    🏷️ Ejercicio 2: Clasificador de Categoría Fiscal de IVA y Estado de
+                                                    Stock con <code>switch</code>
+                                                </span>
+                                                <span class="exercise-score">2.5 Puntos</span>
+                                            </div>
+                                            <div class="exercise-objective">
+                                                <strong>Contenidos RA2 Evaluados:</strong> Estructura condicional
+                                                múltiple <code class="code-tag">switch...case...default</code>, cláusula
+                                                <code class="code-tag">break</code>, operadores relacionales y lógicos,
+                                                interpolación de variables y generación de fichas técnicas con <code
+                                                    class="code-tag">document.write()</code>.
+                                            </div>
+                                            <ul class="exercise-steps">
+                                                <li>
+                                                    <strong>Entrada interactiva de datos:</strong> Crea un archivo
+                                                    llamado <code>ejercicio2.html</code> que solicite mediante
+                                                    <code>prompt()</code>:
+                                                    <ul class="sub-list">
+                                                        <li>El <strong>nombre del artículo</strong> (ej: <em>"Monitor
+                                                                Gamer 165Hz"</em>).</li>
+                                                        <li>El <strong>precio base sin impuestos</strong> en euros (ej:
+                                                            <em>"180.00"</em>).</li>
+                                                        <li>El <strong>tipo impositivo de IVA</strong> solicitando al
+                                                            usuario que introduzca un código numérico del 1 al 4:
+                                                            <ul class="sub-list">
+                                                                <li><code>1</code>: IVA General (<strong>21%</strong>) —
+                                                                    Componentes, informática y electrónica.</li>
+                                                                <li><code>2</code>: IVA Reducido (<strong>10%</strong>)
+                                                                    — Consumibles de oficina y transporte técnico.</li>
+                                                                <li><code>3</code>: IVA Superreducido
+                                                                    (<strong>4%</strong>) — Libros técnicos de
+                                                                    programación y manuales.</li>
+                                                                <li><code>4</code>: IVA Exento (<strong>0%</strong>) —
+                                                                    Licencias educativas y cursos bonificados.</li>
+                                                            </ul>
+                                                        </li>
+                                                        <li>La <strong>cantidad de unidades disponibles en
+                                                                stock</strong> en el almacén (ej: <em>"3"</em>).</li>
+                                                    </ul>
+                                                </li>
+                                                <li>
+                                                    <strong>Evaluación del IVA con estructura
+                                                        <code>switch</code>:</strong>
+                                                    <ul class="sub-list">
+                                                        <li>Utiliza obligatoriamente una sentencia
+                                                            <code>switch (tipoIva)</code> para asignar el porcentaje
+                                                            correspondiente y el nombre descriptivo de la categoría
+                                                            impositiva.</li>
+                                                        <li>Recuerda incluir la sentencia <code>break;</code> al final
+                                                            de cada caso para evitar la ejecución accidental en cascada
+                                                            (<em>fall-through</em>).</li>
+                                                        <li>En el bloque <code>default</code>, si el usuario introduce
+                                                            cualquier código distinto de 1, 2, 3 o 4, asigna valores que
+                                                            indiquen categoría inválida y escribe con
+                                                            <code>document.write()</code> un mensaje de error advertido
+                                                            al usuario.</li>
+                                                    </ul>
+                                                </li>
+                                                <li>
+                                                    <strong>Cálculo de importes y diagnóstico de stock:</strong>
+                                                    <ul class="sub-list">
+                                                        <li>Calcula la <strong>cuota de IVA</strong>:
+                                                            <code>precioBase * (tasaIVA / 100)</code>.</li>
+                                                        <li>Calcula el <strong>Precio de Venta al Público final
+                                                                (PVP)</strong>: <code>precioBase + cuotaIVA</code>.</li>
+                                                        <li>Evalúa mediante una estructura condicional el estado del
+                                                            stock:
+                                                            <ul class="sub-list">
+                                                                <li>Si <code>stock === 0</code>: <em>"AGOTADO (Sin
+                                                                        unidades en almacén)"</em>.</li>
+                                                                <li>Si
+                                                                    <code>stock &gt; 0 &amp;&amp; stock &lt;= 5</code>:
+                                                                    <em>"STOCK CRÍTICO (¡Últimas unidades
+                                                                        disponibles!)"</em>.</li>
+                                                                <li>Si <code>stock &gt; 5</code>: <em>"STOCK SUFICIENTE
+                                                                        (Disponible para entrega inmediata)"</em>.</li>
+                                                            </ul>
+                                                        </li>
+                                                    </ul>
+                                                </li>
+                                                <li>
+                                                    <strong>Salida visual con <code>document.write()</code>:</strong>
+                                                    Imprime en la página una ficha de producto detallada con el precio
+                                                    base desglosado, tipo de IVA aplicado, cuota de IVA, PVP final y el
+                                                    estado del stock destacado.
+                                                </li>
+                                            </ul>
+                                        </div>
+
+                                        <!-- EJERCICIO 3 -->
+                                        <div class="exercise-card">
+                                            <div class="exercise-header">
+                                                <span class="exercise-title">
+                                                    💳 Ejercicio 3: Terminal Punto de Venta (TPV) / Caja Registradora
+                                                    Interactiva con Bucle <code>while</code>
+                                                </span>
+                                                <span class="exercise-score">2.5 Puntos</span>
+                                            </div>
+                                            <div class="exercise-objective">
+                                                <strong>Contenidos RA2 Evaluados:</strong> Bucles iterativos de
+                                                condición indeterminada (<code class="code-tag">while</code> / <code
+                                                    class="code-tag">do...while</code>), variables acumuladoras y
+                                                contadoras, centinela de parada, alertas inmediatas con <code
+                                                    class="code-tag">alert()</code>, búsqueda de valores extremos y
+                                                renderizado con <code class="code-tag">document.write()</code>.
+                                            </div>
+                                            <ul class="exercise-steps">
+                                                <li>
+                                                    <strong>Simulación de cobro en caja continua:</strong> Crea un
+                                                    archivo llamado <code>ejercicio3.html</code> que simule el paso de
+                                                    artículos por el escáner de caja de la tienda.
+                                                </li>
+                                                <li>
+                                                    <strong>Bucle de escaneo interactivo:</strong>
+                                                    <ul class="sub-list">
+                                                        <li>Mediante un bucle <code>while</code> (o
+                                                            <code>do...while</code>), solicita de forma consecutiva
+                                                            mediante <code>prompt()</code> el <strong>precio en euros de
+                                                                cada artículo</strong> que el cliente va a comprar.</li>
+                                                        <li><strong>Condición de finalización (Centinela):</strong> El
+                                                            bucle finalizará cuando el usuario introduzca el número
+                                                            <strong><code>0</code></strong>, deje el campo vacío o pulse
+                                                            el botón <strong>"Cancelar"</strong> en el cuadro de diálogo
+                                                            de <code>prompt()</code>.</li>
+                                                    </ul>
+                                                </li>
+                                                <li>
+                                                    <strong>Validación y acumulación en cada iteración:</strong>
+                                                    <ul class="sub-list">
+                                                        <li>Si el valor introducido no es numérico (comprobado con
+                                                            <code>isNaN()</code>) o es un número negativo (menor que
+                                                            cero):
+                                                            <ul class="sub-list">
+                                                                <li>Muestra una advertencia inmediata mediante
+                                                                    <code>alert("⚠️ Error: Precio no válido. Introduce un número mayor que 0.")</code>.
+                                                                </li>
+                                                                <li><strong>No sumes</strong> este dato al total ni
+                                                                    incrementes el contador de artículos, permitiendo
+                                                                    que el bucle continúe pidiendo el siguiente precio.
+                                                                </li>
+                                                            </ul>
+                                                        </li>
+                                                        <li>Si el precio es válido y mayor que cero:
+                                                            <ul class="sub-list">
+                                                                <li>Suma el importe al acumulador del <strong>total a
+                                                                        pagar</strong>.</li>
+                                                                <li>Incrementa en 1 el <strong>contador de artículos
+                                                                        procesados</strong>.</li>
+                                                                <li>Comprueba si este precio es superior al
+                                                                    <strong>artículo más caro</strong> registrado hasta
+                                                                    el momento y, de ser así, actualiza dicha variable.
+                                                                </li>
+                                                            </ul>
+                                                        </li>
+                                                    </ul>
+                                                </li>
+                                                <li>
+                                                    <strong>Cierre de caja y presentación final con
+                                                        <code>document.write()</code>:</strong>
+                                                    <ul class="sub-list">
+                                                        <li>Si el contador de artículos es igual a 0 (el usuario
+                                                            introdujo 0 desde el inicio sin registrar artículos
+                                                            válidos), muestra en la página: <em>"No se ha registrado
+                                                                ningún artículo en la cesta de la compra."</em></li>
+                                                        <li>Si se registraron artículos válidos, calcula el
+                                                            <strong>precio medio por artículo</strong>
+                                                            (<code>total / cantidadArticulos</code>) y muestra con
+                                                            <code>document.write()</code> un informe de cierre con:
+                                                            <div class="mockup-output">
+                                                                <div class="mockup-output-title">Ejemplo de resumen de
+                                                                    cierre de caja:</div>
+                                                                <h3>📊 ElectroTech - Resumen de Cierre de Caja (TPV)
+                                                                </h3>
+                                                                <p><strong>Artículos procesados en la compra:</strong> 5
+                                                                    unidades</p>
+                                                                <p><strong>Importe total acumulado:</strong> 142.80 €
+                                                                </p>
+                                                                <p><strong>Precio medio por artículo:</strong> 28.56 €
+                                                                </p>
+                                                                <p><strong>Artículo de mayor importe
+                                                                        registrado:</strong> 69.90 €</p>
+                                                            </div>
+                                                        </li>
+                                                    </ul>
+                                                </li>
+                                            </ul>
+                                        </div>
+
+                                        <!-- EJERCICIO 4 -->
+                                        <div class="exercise-card">
+                                            <div class="exercise-header">
+                                                <span class="exercise-title">
+                                                    📊 Ejercicio 4: Generador de Tabla de Escalado de Precios y
+                                                    Descuentos por Lotes con Bucle <code>for</code>
+                                                </span>
+                                                <span class="exercise-score">2.5 Puntos</span>
+                                            </div>
+                                            <div class="exercise-objective">
+                                                <strong>Contenidos RA2 Evaluados:</strong> Bucle iterativo determinado
+                                                <code class="code-tag">for</code>, generación dinámica de tablas HTML
+                                                (<code class="code-tag">&lt;table&gt;</code>, <code
+                                                    class="code-tag">&lt;tr&gt;</code>, <code
+                                                    class="code-tag">&lt;td&gt;</code>) mediante <code
+                                                    class="code-tag">document.write()</code>, formateo numérico de
+                                                decimales (<code class="code-tag">toFixed(2)</code>) y cálculo
+                                                matemático progresivo.
+                                            </div>
+                                            <ul class="exercise-steps">
+                                                <li>
+                                                    <strong>Entrada interactiva de datos:</strong> Crea un archivo
+                                                    llamado <code>ejercicio4.html</code> que solicite mediante
+                                                    <code>prompt()</code>:
+                                                    <ul class="sub-list">
+                                                        <li>El <strong>nombre del artículo</strong> (ej: <em>"Memoria
+                                                                USB 128GB UltraFast"</em>).</li>
+                                                        <li>El <strong>precio unitario base</strong> en euros (ej:
+                                                            <em>"12.00"</em>).</li>
+                                                        <li>El <strong>número máximo de unidades a presupuestar en la
+                                                                tabla</strong> (un número entero entre 5 y 15, ej:
+                                                            <em>"10"</em>).</li>
+                                                    </ul>
+                                                </li>
+                                                <li>
+                                                    <strong>Validación estricta de parámetros:</strong>
+                                                    <ul class="sub-list">
+                                                        <li>Valida que el precio base sea un número válido y mayor que
+                                                            cero.</li>
+                                                        <li>Valida que el número de unidades sea un número entero
+                                                            comprendido en el rango permitido (de 5 a 15). Si el usuario
+                                                            introduce un número menor a 5 o mayor a 15, escribe con
+                                                            <code>document.write()</code> un mensaje de error
+                                                            advirtiendo que el rango permitido es de 5 a 15 unidades y
+                                                            detén la ejecución.</li>
+                                                    </ul>
+                                                </li>
+                                                <li>
+                                                    <strong>Construcción dinámica de la tabla con bucle
+                                                        <code>for</code>:</strong>
+                                                    <ul class="sub-list">
+                                                        <li>Abre la estructura de tabla en el documento mediante
+                                                            <code>document.write("&lt;table border='1' ...&gt;")</code>
+                                                            y crea las cabeceras de columna:
+                                                            <em>Cantidad de Unidades</em>, <em>% Descuento</em>,
+                                                            <em>Precio Unitario con Dto.</em>, <em>Total a Pagar</em> y
+                                                            <em>Ahorro Acumulado</em>.
+                                                        </li>
+                                                        <li>Ejecuta un bucle <code>for</code> con variable contadora
+                                                            <code>i</code> desde <code>1</code> hasta el número máximo
+                                                            de unidades solicitado (inclusive).</li>
+                                                        <li>En cada iteración <code>i</code>, determina el descuento
+                                                            aplicable por volumen de compra:
+                                                            <ul class="sub-list">
+                                                                <li><strong>De 1 a 2 unidades:</strong> 0% de descuento.
+                                                                </li>
+                                                                <li><strong>De 3 a 5 unidades:</strong> 5% de descuento
+                                                                    por unidad.</li>
+                                                                <li><strong>De 6 a 9 unidades:</strong> 10% de descuento
+                                                                    por unidad.</li>
+                                                                <li><strong>10 o más unidades:</strong> 15% de descuento
+                                                                    por unidad.</li>
+                                                            </ul>
+                                                        </li>
+                                                        <li>Realiza los cálculos para cada fila:
+                                                            <ul class="sub-list">
+                                                                <li><code>precioConDescuento = precioBase * (1 - porcentajeDescuento / 100)</code>
+                                                                </li>
+                                                                <li><code>totalPagar = i * precioConDescuento</code>
+                                                                </li>
+                                                                <li><code>ahorroTotal = (i * precioBase) - totalPagar</code>
+                                                                </li>
+                                                            </ul>
+                                                        </li>
+                                                        <li>Escribe dentro del bucle con <code>document.write()</code>
+                                                            una fila <code>&lt;tr&gt;</code> con celdas
+                                                            <code>&lt;td&gt;</code> conteniendo los valores
+                                                            correspondientes. Formatea todos los importes en euros con
+                                                            dos decimales utilizando el método <code>.toFixed(2)</code>.
+                                                        </li>
+                                                        <li>Cierra la tabla con
+                                                            <code>document.write("&lt;/table&gt;")</code> una vez
+                                                            concluido el bucle.</li>
+                                                    </ul>
+                                                </li>
+                                            </ul>
+                                        </div>
+                                    </td>
+                                </tr>
+
+                                <!-- SECCIÓN: CRITERIOS DE PUNTUACIÓN -->
+                                <tr>
+                                    <th id="puntuacion">Criterios de puntuación. Total 10 puntos.</th>
+                                </tr>
+                                <tr>
+                                    <td headers="puntuacion">
+                                        <p>La evaluación de la tarea se llevará a cabo de acuerdo a la siguiente rúbrica
+                                            detallada, fundamentada en los <strong>Criterios de Evaluación oficiales del
+                                                Resultado de Aprendizaje 2 (a hasta h)</strong> del currículo de DWEC:
+                                        </p>
+
+                                        <table class="rubric-table"
+                                            summary="Rúbrica de calificación de los 4 ejercicios de la tarea del RA2">
+                                            <thead>
+                                                <tr>
+                                                    <th style="width: 25%;">Ejercicio / Bloque</th>
+                                                    <th style="width: 50%;">Aspectos Evaluados y Calidad Técnica</th>
+                                                    <th style="width: 15%;">Criterios RA2</th>
+                                                    <th style="width: 10%;">Puntos</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr>
+                                                    <td><strong>Ejercicio 1:</strong> Venta con Descuento y Ticket</td>
+                                                    <td>
+                                                        • Captura correcta con <code>prompt()</code> y conversión de
+                                                        tipos explícita (0.75 pts).<br>
+                                                        • Validación rigurosa con <code>isNaN()</code> y control de
+                                                        datos positivos (0.50 pts).<br>
+                                                        • Lógica condicional (<code>if/else</code>) para los tramos de
+                                                        descuento y cálculo de importes (0.75 pts).<br>
+                                                        • Generación del ticket formateado en el documento con
+                                                        <code>document.write()</code> (0.50 pts).
+                                                    </td>
+                                                    <td>b, d, e</td>
+                                                    <td><span class="score-pill">2.5 pts</span></td>
+                                                </tr>
+                                                <tr>
+                                                    <td><strong>Ejercicio 2:</strong> IVA y Stock con
+                                                        <code>switch</code></td>
+                                                    <td>
+                                                        • Implementación correcta de la estructura <code>switch</code>
+                                                        con <code>case</code>, <code>break</code> y <code>default</code>
+                                                        (1.00 pts).<br>
+                                                        • Clasificación precisa del nivel de stock mediante operadores
+                                                        relacionales y lógicos (0.75 pts).<br>
+                                                        • Salida clara y detallada de la ficha técnica con
+                                                        <code>document.write()</code> y manejo de errores (0.75 pts).
+                                                    </td>
+                                                    <td>b, e</td>
+                                                    <td><span class="score-pill">2.5 pts</span></td>
+                                                </tr>
+                                                <tr>
+                                                    <td><strong>Ejercicio 3:</strong> TPV y Caja con Bucle
+                                                        <code>while</code></td>
+                                                    <td>
+                                                        • Control del bucle <code>while</code> mediante centinela de
+                                                        parada (0 / Cancelar) sin bucles infinitos (0.75 pts).<br>
+                                                        • Notificación preventiva de errores con <code>alert()</code> y
+                                                        filtrado sin romper la ejecución (0.50 pts).<br>
+                                                        • Correcta acumulación del total, conteo de unidades y búsqueda
+                                                        del artículo de mayor precio (0.75 pts).<br>
+                                                        • Resumen estadístico de cierre con
+                                                        <code>document.write()</code> y control de cesta vacía (0.50
+                                                        pts).
+                                                    </td>
+                                                    <td>b, f, h</td>
+                                                    <td><span class="score-pill">2.5 pts</span></td>
+                                                </tr>
+                                                <tr>
+                                                    <td><strong>Ejercicio 4:</strong> Tabla de Precios con Bucle
+                                                        <code>for</code></td>
+                                                    <td>
+                                                        • Validación de entrada y comprobación del rango de unidades (5
+                                                        a 15) (0.50 pts).<br>
+                                                        • Implementación limpia del bucle <code>for</code> y aplicación
+                                                        de tramos de descuento por volumen (1.00 pts).<br>
+                                                        • Generación dinámica de la tabla HTML
+                                                        (<code>&lt;table&gt;</code>, <code>&lt;tr&gt;</code>,
+                                                        <code>&lt;td&gt;</code>) con <code>document.write()</code> y
+                                                        redondeo a 2 decimales con <code>toFixed(2)</code> (1.00 pts).
+                                                    </td>
+                                                    <td>b, f, h</td>
+                                                    <td><span class="score-pill">2.5 pts</span></td>
+                                                </tr>
+                                                <tr>
+                                                    <td><strong>Criterios Transversales de Código Limpio</strong></td>
+                                                    <td>
+                                                        • Inclusión obligatoria de <code>"use strict";</code> al inicio
+                                                        de cada archivo.<br>
+                                                        • Declaración exclusiva con <code>let</code> y
+                                                        <code>const</code>; nombres de variables auto-documentados y
+                                                        semánticos.<br>
+                                                        • Adición de comentarios breves y claros explicando la lógica de
+                                                        los bloques principales.
+                                                    </td>
+                                                    <td>c, g, h</td>
+                                                    <td><em>Requisito obligatorio</em></td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </td>
+                                </tr>
+
+                                <!-- SECCIÓN: RECURSOS NECESARIOS -->
+                                <tr>
+                                    <th id="recursos">Recursos necesarios para realizar la Tarea.</th>
+                                </tr>
+                                <tr>
+                                    <td headers="recursos">
+                                        <ul class="sub-list" style="margin-left: var(--space-md); font-size: 0.95rem;">
+                                            <li><strong>Editor de código:</strong> Visual Studio Code (recomendado) u
+                                                otro editor profesional con soporte para resaltado de sintaxis HTML5 y
+                                                JavaScript. Se recomienda la extensión <em>Live Server</em> para
+                                                visualización instantánea.</li>
+                                            <li><strong>Navegador Web Moderno:</strong> Google Chrome, Mozilla Firefox o
+                                                Microsoft Edge actualizado, imprescindible para ejecutar los scripts y
+                                                probar las ventanas de <code>prompt()</code> y la salida en el DOM.</li>
+                                            <li><strong>Herramientas de Desarrollador (DevTools):</strong> Apertura
+                                                mediante la tecla <code>F12</code> o <em>Ctrl + Mayús + I</em> para
+                                                consultar la pestaña <strong>Consola (Console)</strong> y verificar la
+                                                ausencia de errores en tiempo de ejecución.</li>
+                                            <li><strong>Material de consulta de la Unidad 2:</strong> Sintaxis, tipos de
+                                                datos, operadores, sentencias condicionales (<code>if</code>,
+                                                <code>switch</code>) y estructuras de repetición (<code>while</code>,
+                                                <code>for</code>). Documentación oficial de MDN Web Docs (Mozilla
+                                                Developer Network).</li>
+                                        </ul>
+                                    </td>
+                                </tr>
+
+                                <!-- SECCIÓN: CONSEJOS Y RECOMENDACIONES -->
+                                <tr>
+                                    <th id="consejos">Consejos y recomendaciones.</th>
+                                </tr>
+                                <tr>
+                                    <td headers="consejos">
+                                        <div class="tips-grid">
+                                            <div class="tip-card">
+                                                <div class="tip-title">💡 1. <code>prompt()</code> siempre devuelve
+                                                    texto</div>
+                                                <p>Cualquier dato recibido mediante <code>prompt()</code> es de tipo
+                                                    <code>string</code>. Recuerda utilizar <code>parseFloat()</code>,
+                                                    <code>parseInt()</code> o <code>Number()</code> antes de realizar
+                                                    operaciones matemáticas o comparaciones numéricas.</p>
+                                            </div>
+                                            <div class="tip-card">
+                                                <div class="tip-title">🛡️ 2. Validación segura con <code>isNaN()</code>
+                                                </div>
+                                                <p>La función <code>isNaN(valor)</code> devuelve <code>true</code> si el
+                                                    dato no puede convertirse en un número. Comprueba siempre esta
+                                                    condición antes de realizar cálculos para evitar mostrar el valor
+                                                    <code>NaN</code> en pantalla.</p>
+                                            </div>
+                                            <div class="tip-card">
+                                                <div class="tip-title">🔄 3. Evita bucles infinitos en
+                                                    <code>while</code></div>
+                                                <p>En el Ejercicio 3, asegúrate de que dentro del cuerpo del bucle
+                                                    <code>while</code> exista siempre la sentencia de lectura del nuevo
+                                                    precio con <code>prompt()</code> y que se actualice la variable de
+                                                    control que evalúa la condición del bucle.</p>
+                                            </div>
+                                            <div class="tip-card">
+                                                <div class="tip-title">🎨 4. Marcado HTML en
+                                                    <code>document.write()</code></div>
+                                                <p>Puedes pasar código HTML completo como cadena a
+                                                    <code>document.write()</code>, por ejemplo:
+                                                    <code>document.write("&lt;p class='precio'&gt;Total: " + total + " €&lt;/p&gt;");</code>
+                                                    para dar estilos CSS atractivos a los resultados.</p>
+                                            </div>
+                                        </div>
+                                    </td>
+                                </tr>
+
+                                <!-- SECCIÓN: INDICACIONES DE ENTREGA -->
+                                <tr>
+                                    <th id="entrega">Indicaciones de entrega.</th>
+                                </tr>
+                                <tr>
+                                    <td headers="entrega">
+                                        <p>Realiza cada ejercicio en un documento HTML independiente. Una vez
+                                            programados y probados satisfactoriamente en tu navegador, comprime los 4
+                                            archivos en un único archivo comprimido ZIP.</p>
+
+                                        <p style="margin-top: var(--space-md);">El archivo contendrá exactamente la
+                                            siguiente estructura interna:</p>
+                                        <ul class="sub-list"
+                                            style="margin-left: var(--space-md); font-family: var(--font-family-mono); font-size: 0.9rem;">
+                                            <li>📁 ejercicio1.html</li>
+                                            <li>📁 ejercicio2.html</li>
+                                            <li>📁 ejercicio3.html</li>
+                                            <li>📁 ejercicio4.html</li>
+                                        </ul>
+
+                                        <p style="margin-top: var(--space-md);">El archivo comprimido se nombrará
+                                            siguiendo estrictamente las pautas oficiales:</p>
+                                        <p class="enlace_centrado">
+                                            <span class="file-naming-box">apellido1_apellido2_nombre_DWEC_RA2.zip</span>
+                                        </p>
+
+                                        <p style="margin-top: var(--space-md);">La entrega se realizará a través de la
+                                            plataforma en la tarea habilitada para ello dentro de la fecha límite
+                                            establecida.</p>
+
+                                        <div class="alert-box">
+                                            <p><strong>NOTA IMPORTANTE 1:</strong> El incumplimiento de las condiciones
+                                                de entrega o la ausencia de la nomenclatura solicitada conllevará la no
+                                                evaluación de la tarea.</p>
+                                            <p style="margin-top: var(--space-xs);"><strong>NOTA IMPORTANTE 2:</strong>
+                                                Los ejercicios que presenten errores sintácticos que impidan su
+                                                ejecución en el navegador serán calificados con un 0 en el apartado
+                                                correspondiente.</p>
+                                            <p style="margin-top: var(--space-xs);"><strong>NOTA IMPORTANTE 3:</strong>
+                                                La entrega de la tarea fuera de la fecha límite oficial penalizará con
+                                                una reducción del 30% en la calificación final de la misma.</p>
+                                        </div>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</body>
+
+</html>
