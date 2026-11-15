@@ -739,7 +739,7 @@ console.table(inventario);`
   ],
 
   // =========================================================================
-  // BATERÍA DE 10 PREGUNTAS DE AUTOEVALUACIÓN (TIPO TEST OFICIAL FP)
+  // BATERÍA DE 13 PREGUNTAS DE AUTOEVALUACIÓN (TIPO TEST OFICIAL FP)
   // Con explicaciones pedagógicas exhaustivas basadas en los criterios b) a i)
   // =========================================================================
   quizzes: [
@@ -812,35 +812,6 @@ console.log(usuario.saludar());`,
 
     {
       id: 'quiz-ra4-4',
-      difficulty: 'Examen FP',
-      difficultyClass: 'diff-examen',
-      topicTag: 'Clausuras (Closures) y Encapsulación',
-      question: 'Analiza el siguiente código con una clausura (closure). ¿Qué valores se imprimen en las tres llamadas?',
-      codeSnippet: `function crearAcumulador(incremento) {
-  let total = 0;
-  return function() {
-    total += incremento;
-    return total;
-  };
-}
-
-const sumarCinco = crearAcumulador(5);
-console.log(sumarCinco());
-console.log(sumarCinco());
-const sumarDiez = crearAcumulador(10);
-console.log(sumarDiez());`,
-      options: [
-        '5, 10, 10',
-        '5, 5, 10',
-        '5, 10, 20',
-        'undefined, undefined, undefined'
-      ],
-      correctIndex: 0,
-      explanation: 'Cada invocación a "crearAcumulador" crea un nuevo entorno léxico cerrado (closure) independiente. La constante "sumarCinco" mantiene su propia variable "total", que pasa de 0 a 5 en la primera llamada y a 10 en la segunda. Al crear "sumarDiez", se genera una clausura completamente nueva con su propio "total = 0", resultando en 0 + 10 = 10.'
-    },
-
-    {
-      id: 'quiz-ra4-5',
       difficulty: 'Básico',
       difficultyClass: 'diff-facil',
       topicTag: 'Arrays: map vs forEach',
@@ -859,7 +830,72 @@ const res2 = lista.map(n => n * 2);`,
     },
 
     {
+      id: 'quiz-ra4-5',
+      difficulty: 'Básico',
+      difficultyClass: 'diff-facil',
+      topicTag: 'Arrays: Filtrado con filter()',
+      question: '¿Qué valor contendrá la constante productosConStock tras ejecutar el siguiente código con filter()?',
+      codeSnippet: `const inventario = [
+  { nombre: "Ratón", stock: 12 },
+  { nombre: "Teclado", stock: 0 },
+  { nombre: "Monitor", stock: 5 }
+];
+
+const productosConStock = inventario.filter(item => item.stock > 0);`,
+      options: [
+        'Un array con los valores booleanos [true, false, true]',
+        'Un nuevo array con los dos objetos que cumplen la condición: [{ nombre: "Ratón", stock: 12 }, { nombre: "Monitor", stock: 5 }]',
+        'Únicamente el primer objeto que cumple la condición: { nombre: "Ratón", stock: 12 }',
+        'Un array con los nombres ["Ratón", "Monitor"]'
+      ],
+      correctIndex: 1,
+      explanation: 'El método filter() recorre el array evaluando la condición booleana sobre cada elemento y devuelve un nuevo array que incluye únicamente aquellos elementos completos para los cuales el callback retornó true, sin modificar el array inventario original.'
+    },
+
+    {
       id: 'quiz-ra4-6',
+      difficulty: 'Examen FP',
+      difficultyClass: 'diff-examen',
+      topicTag: 'Arrays: Ordenación con sort()',
+      question: '¿Qué resultado muestra en consola el siguiente código al utilizar el método sort() sin función comparadora?',
+      codeSnippet: `const precios = [5, 20, 100, 1];
+precios.sort();
+console.log(precios);`,
+      options: [
+        '[1, 5, 20, 100]',
+        '[1, 100, 20, 5]',
+        '[100, 20, 5, 1]',
+        'Lanza un TypeError porque sort() exige obligatoriamente una función callback'
+      ],
+      correctIndex: 1,
+      explanation: 'Por defecto, el método sort() sin argumentos convierte temporalmente los elementos a cadenas de texto (strings) y los ordena según su código Unicode UTF-16. Como la cadena "100" empieza por "1", se coloca antes que "20" y "5". Para ordenar números ascendentemente se debe pasar una función comparadora: precios.sort((a, b) => a - b).'
+    },
+
+    {
+      id: 'quiz-ra4-7',
+      difficulty: 'Medio',
+      difficultyClass: 'diff-medio',
+      topicTag: 'Arrays: Acumulación con reduce()',
+      question: '¿Qué valor se almacena en totalCarrito y qué función cumple el número 0 pasado como segundo argumento de reduce()?',
+      codeSnippet: `const lineasPedido = [
+  { producto: "SSD", subtotal: 60 },
+  { producto: "RAM", subtotal: 45 },
+  { producto: "Cable HDMI", subtotal: 10 }
+];
+
+const totalCarrito = lineasPedido.reduce((acum, linea) => acum + linea.subtotal, 0);`,
+      options: [
+        'Almacena 115; el 0 indica el índice del array desde el que debe empezar a recorrer',
+        'Almacena 115; el 0 es el valor inicial del acumulador (acum) en la primera iteración',
+        'Almacena [60, 105, 115]; el 0 indica que no se deben eliminar elementos',
+        'Almacena NaN porque no se puede usar reduce() sobre un array de objetos'
+      ],
+      correctIndex: 1,
+      explanation: 'El segundo argumento de reduce(callback, valorInicial) define el valor con el que arranca el parámetro acumulador (acum) en la primera vuelta. Al iniciarlo en 0, suma sucesivamente 0 + 60, 60 + 45 y 105 + 10, retornando el valor único 115.'
+    },
+
+    {
+      id: 'quiz-ra4-8',
       difficulty: 'Examen FP',
       difficultyClass: 'diff-examen',
       topicTag: 'Arrays: Métodos Mutables vs Inmutables',
@@ -877,7 +913,7 @@ const res2 = lista.map(n => n * 2);`,
     },
 
     {
-      id: 'quiz-ra4-7',
+      id: 'quiz-ra4-9',
       difficulty: 'Medio',
       difficultyClass: 'diff-medio',
       topicTag: 'Objetos: Desestructuración con Alias',
@@ -895,35 +931,58 @@ const { host: dominio, port: puerto, ssl = false } = servidor;`,
     },
 
     {
-      id: 'quiz-ra4-8',
-      difficulty: 'Examen FP',
-      difficultyClass: 'diff-examen',
-      topicTag: 'POO: Clases ES6 y super()',
-      question: 'En Programación Orientada a Objetos con ES6, ¿qué ocurre si una subclase extiende de una superclase y accede a this antes de invocar super()?',
-      codeSnippet: `class Persona {
-  constructor(nombre) {
+      id: 'quiz-ra4-10',
+      difficulty: 'Básico',
+      difficultyClass: 'diff-facil',
+      topicTag: 'POO: Sintaxis e Instanciación de Clases ES6',
+      question: '¿Cuál es la forma correcta de definir el método inicializador de una clase en ES6 y de crear una nueva instancia de la misma?',
+      codeSnippet: `class Producto {
+  // Inicialización de propiedades nombre y precio
+  constructor(nombre, precio) {
     this.nombre = nombre;
-  }
-}
-
-class Estudiante extends Persona {
-  constructor(nombre, ciclo) {
-    this.ciclo = ciclo; // ¿Qué ocurre aquí?
-    super(nombre);
+    this.precio = precio;
   }
 }`,
       options: [
-        'Funciona perfectamente porque JavaScript inicializa this al entrar al constructor',
-        'Lanza un ReferenceError: Must call super constructor in derived class before accessing \'this\'',
-        'Lanza un TypeError: super is not defined',
-        'La propiedad ciclo se asigna a window en lugar de a la instancia del estudiante'
+        'El método debe llamarse init() y se instancia con Producto.create("Monitor", 199)',
+        'El método debe llamarse constructor() y se instancia mediante el operador new: new Producto("Monitor", 199)',
+        'El método debe tener el mismo nombre que la clase (function Producto()) y se invoca sin el operador new',
+        'En ES6 las clases no tienen método constructor; las propiedades se pasan en un bloque JSON al importar'
       ],
       correctIndex: 1,
-      explanation: 'En las clases derivadas de ES6, el enlace a la instancia "this" no existe en memoria hasta que el constructor de la superclase ha sido ejecutado mediante "super()". Intentar acceder a "this" antes de invocar a super() produce un ReferenceError inmediato por especificación del lenguaje.'
+      explanation: 'En las clases de ECMAScript 2015 (ES6), el método especial encargado de inicializar las propiedades de la instancia se denomina siempre "constructor". Para crear un objeto a partir de la clase es obligatorio emplear el operador "new" (de lo contrario JavaScript lanza un TypeError).'
     },
 
     {
-      id: 'quiz-ra4-9',
+      id: 'quiz-ra4-11',
+      difficulty: 'Examen FP',
+      difficultyClass: 'diff-examen',
+      topicTag: 'POO: Métodos y Getters en Clases ES6',
+      question: 'Observa la definición de la clase Rectangulo. ¿Cómo debe consultarse correctamente el valor del área sobre la instancia figura?',
+      codeSnippet: `class Rectangulo {
+  constructor(base, altura) {
+    this.base = base;
+    this.altura = altura;
+  }
+
+  get area() {
+    return this.base * this.altura;
+  }
+}
+
+const figura = new Rectangulo(10, 4);`,
+      options: [
+        'figura.area() porque area está declarada como una función dentro de la clase',
+        'figura.area (sin paréntesis), ya que la palabra clave get define una propiedad computada de lectura',
+        'figura.getArea() porque JavaScript añade automáticamente el prefijo get al nombre del método',
+        'Rectangulo.area(figura) porque los getters son métodos estáticos de la clase'
+      ],
+      correctIndex: 1,
+      explanation: 'Al anteponer la palabra reservada "get" al método "area", se define un getter (propiedad computada). Los getters se consultan con sintaxis de propiedad (figura.area) sin paréntesis; intentar invocar figura.area() producirá un TypeError indicando que figura.area no es una función.'
+    },
+
+    {
+      id: 'quiz-ra4-12',
       difficulty: 'Examen FP',
       difficultyClass: 'diff-examen',
       topicTag: 'Objetos: Inmutabilidad con Object.freeze',
@@ -941,7 +1000,7 @@ const conf2 = Object.seal({ timeout: 1000 });`,
     },
 
     {
-      id: 'quiz-ra4-10',
+      id: 'quiz-ra4-13',
       difficulty: 'Medio',
       difficultyClass: 'diff-medio',
       topicTag: 'POO: Propiedades Privadas (#)',
