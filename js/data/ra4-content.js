@@ -957,28 +957,28 @@ const { host: dominio, port: puerto, ssl = false } = servidor;`,
       id: 'quiz-ra4-11',
       difficulty: 'Examen FP',
       difficultyClass: 'diff-examen',
-      topicTag: 'POO: Métodos y Getters en Clases ES6',
-      question: 'Observa la definición de la clase Rectangulo. ¿Cómo debe consultarse correctamente el valor del área sobre la instancia figura?',
-      codeSnippet: `class Rectangulo {
-  constructor(base, altura) {
-    this.base = base;
-    this.altura = altura;
+      topicTag: 'POO: Declaración y Acceso a Atributos Privados (#)',
+      question: 'Para definir y utilizar correctamente un atributo privado #saldo dentro de la clase CuentaBancaria, ¿qué regla sintáctica exige JavaScript?',
+      codeSnippet: `class CuentaBancaria {
+  #saldo = 0; // Declaración en el cuerpo de la clase
+
+  constructor(titular, saldoInicial) {
+    this.titular = titular;
+    this.#saldo = saldoInicial;
   }
 
-  get area() {
-    return this.base * this.altura;
+  obtenerSaldo() {
+    return this.#saldo;
   }
-}
-
-const figura = new Rectangulo(10, 4);`,
+}`,
       options: [
-        'figura.area() porque area está declarada como una función dentro de la clase',
-        'figura.area (sin paréntesis), ya que la palabra clave get define una propiedad computada de lectura',
-        'figura.getArea() porque JavaScript añade automáticamente el prefijo get al nombre del método',
-        'Rectangulo.area(figura) porque los getters son métodos estáticos de la clase'
+        'Basta con escribir this.#saldo en el constructor sin declararlo previamente en el cuerpo de la clase, igual que las propiedades públicas',
+        'Es obligatorio declarar previamente #saldo en el cuerpo superior de la clase y referenciarlo siempre con this.#saldo dentro de los métodos de la clase',
+        'El símbolo # solo se pone al declararlo arriba, pero dentro del constructor y los métodos se accede sin almohadilla (this.saldo)',
+        'Los atributos con # pueden leerse libremente desde fuera de la clase (cuenta.#saldo), pero no modificarse'
       ],
       correctIndex: 1,
-      explanation: 'Al anteponer la palabra reservada "get" al método "area", se define un getter (propiedad computada). Los getters se consultan con sintaxis de propiedad (figura.area) sin paréntesis; intentar invocar figura.area() producirá un TypeError indicando que figura.area no es una función.'
+      explanation: 'A diferencia de las propiedades públicas (que pueden crearse al vuelo en el constructor con this.prop = valor), los atributos privados con "#" deben declararse obligatoriamente en el cuerpo de la clase antes de usarse, y siempre deben referenciarse incluyendo el prefijo "#" (this.#saldo) dentro de la propia clase. Intentar acceder a cuenta.#saldo desde fuera produce un SyntaxError.'
     },
 
     {

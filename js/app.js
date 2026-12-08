@@ -141,6 +141,9 @@ class App {
           <button class="btn-code-action btn-run-code" id="btn-to-ra4" style="padding: 10px 20px; font-size: 0.9rem; background: var(--color-brand); color: #fff;">
             → RA4: Arrays, Funciones y POO
           </button>
+          <button class="btn-code-action btn-run-code" id="btn-to-ra5" style="padding: 10px 20px; font-size: 0.9rem; background: var(--color-cyan); color: #fff;">
+            → RA5: Eventos y Formularios
+          </button>
           <button class="btn-code-action btn-run-code" id="btn-to-ra6" style="padding: 10px 20px; font-size: 0.9rem; background: var(--bg-surface-2); color: var(--text-primary); border: var(--border-subtle);">
             → RA6: Manipulación del DOM
           </button>
@@ -163,6 +166,11 @@ class App {
 
     document.getElementById('btn-to-ra4')?.addEventListener('click', () => {
       appStore.setActiveRa('ra4');
+      appStore.setActiveTab('theory');
+    });
+
+    document.getElementById('btn-to-ra5')?.addEventListener('click', () => {
+      appStore.setActiveRa('ra5');
       appStore.setActiveTab('theory');
     });
 

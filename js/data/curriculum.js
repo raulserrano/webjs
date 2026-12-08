@@ -114,23 +114,27 @@ export const CURRICULUM_DATA = [
     title: 'Manejo de Eventos y Validación de Formularios',
     shortTitle: 'Eventos y Formularios',
     description: 'Desarrolla aplicaciones Web interactivas integrando mecanismos de manejo de eventos.',
-    status: 'roadmap',
+    status: 'available',
     durationHours: 10,
     criteria: [
-      'a) Captura de eventos en el lenguaje de marcas.',
-      'b) Gestión de eventos moderna con addEventListener.',
-      'c) Fases del evento (Capturing, Bubbling, stopPropagation, preventDefault).',
-      'd) Delegación de eventos para rendimiento.',
-      'e) Acceso y control de formularios desde JavaScript.',
-      'f) Validación síncrona de formularios.',
-      'g) Expresiones regulares avanzadas en validación.',
-      'h) Depuración y documentación.'
+      'a) Reconocimiento de las posibilidades del lenguaje de marcas relativas a la captura de eventos.',
+      'b) Identificación de las características del lenguaje relativas a la gestión de eventos (addEventListener).',
+      'c) Diferenciación de los tipos de eventos que se pueden manejar (ratón, teclado, foco, formulario).',
+      'd) Creación de código que capture y utilice eventos (fases, propagación y delegación).',
+      'e) Reconocimiento de las capacidades del lenguaje relativas a la gestión de formularios Web.',
+      'f) Validación de formularios web utilizando eventos y la Constraint Validation API.',
+      'g) Utilización de expresiones regulares (RegExp) para facilitar los procedimientos de validación.',
+      'h) Prueba, depuración y documentación del código (incluyendo persistencia de preferencias con cookies).'
     ],
     topicsSummary: [
-      'Modelo de propagación y delegación de eventos',
-      'Manejadores modernos addEventListener',
-      'Validación de campos y API Constraint Validation',
-      'Expresiones Regulares (RegExp)'
+      'Modelo de eventos W3C (addEventListener, { once }, removeEventListener)',
+      'Objeto Event, fases (Captura, Destino, Burbujeo), preventDefault y stopPropagation',
+      'Tipos de eventos: ratón, teclado (key vs code), foco (focusin/focusout) y carga',
+      'Acceso y control de formularios (form.elements, checkboxes, selects y FormData)',
+      'Eventos de formulario (input, change, submit, reset) y comportamiento reactivo',
+      'Validación declarativa HTML5, novalidate y Constraint Validation API',
+      'Expresiones Regulares (RegExp) ancladas para validación de campos',
+      'Persistencia con cookies (document.cookie), depuración en DevTools y JSDoc'
     ]
   },
   {
