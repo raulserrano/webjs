@@ -200,6 +200,7 @@ export const CURRICULUM_DATA = [
     status: 'available',
     durationHours: 12,
     criteria: [
+      '0) Fundamentos previos: qué son React, Node.js, npm, Vite, instalación del entorno y concepto de componente.',
       '1) Creación y estructura de proyectos React con el empaquetador Vite y sintaxis JSX.',
       '2) Descomposición en componentes reutilizables, props, renderizado de listas con map() y prop key.',
       '3) Gestión de estado reactivo e inmutable con useState y comunicación mediante callbacks.',
@@ -210,8 +211,8 @@ export const CURRICULUM_DATA = [
       '8) Refactorización del cliente React + proxy de Vite para realizar peticiones al Backend Node.js.'
     ],
     topicsSummary: [
-      'Arranque con Vite, JSX y arquitectura por componentes',
-      'App de Notas progresiva: Props, useState, useRef y filtros',
+      'Primeros pasos: qué son React, Node.js, npm, Vite, instalación y componentes',
+      'App de Notas progresiva: JSX, Props, useState, useRef y filtros',
       'Hooks avanzados: useEffect (localStorage + API JSON) y useMemo',
       'Backend proxy en Node.js y conexión Full-Stack desde React'
     ]

@@ -2,8 +2,9 @@
  * CONTENIDO DIDÁCTICO INTEGRAL: INTRODUCCIÓN A REACT CON VITE Y BACKEND NODE.JS
  * Módulo Profesional: Desarrollo Web en Entorno Cliente (0612) - FP DAW
  *
- * Recorrido progresivo en 8 apartados construyendo una Aplicación de Notas:
- *  1. Arranque con Vite, JSX y primer componente
+ * Recorrido progresivo en 9 apartados (Fundamentos previos + 8 pasos de la App de Notas):
+ *  0. Primeros pasos: ¿Qué son React, Node.js, npm, Vite y un componente? (Instalación)
+ *  1. Arranque con Vite, JSX y primer componente de la App de Notas
  *  2. Componentes reutilizables, Props, listas con map() y key
  *  3. Estado local con useState, eventos e inmutabilidad
  *  4. Formularios controlados, estado derivado (filtros) y useRef
@@ -20,9 +21,140 @@ export const REACT_CONTENT = {
   officialCode: 'REACT · Vite + Hooks + Node',
 
   // =========================================================================
-  // 8 APARTADOS PROGRESIVOS CONSTRUYENDO UNA APP DE NOTAS PASO A PASO
+  // 9 APARTADOS PROGRESIVOS (FUNDAMENTOS PREVIOS + 8 PASOS DE LA APP DE NOTAS)
   // =========================================================================
   topics: [
+    {
+      id: 'react-0-fundamentos-instalacion',
+      title: '0. Primeros Pasos: ¿Qué son React, npm, Vite y un Componente?',
+      criteriaRef: 'Fundamentos Previos · Instalación',
+      description: 'Antes de escribir código, resolvemos todas las dudas iniciales desde cero: qué es React, qué son Node.js y npm, para qué sirve Vite, cómo instalar todo en tu equipo y qué es exactamente un componente de React.',
+      theoryHtml: `
+        <p>Antes de construir nuestra Aplicación de Notas, es fundamental entender con claridad qué piezas intervienen en el desarrollo frontend moderno y cómo encajan entre sí. No daremos nada por supuesto.</p>
+
+        <h4>A. ¿Qué es React?</h4>
+        <p><strong>React</strong> es una <strong>librería de JavaScript</strong> (creada y mantenida por Meta) especializada en construir <strong>interfaces de usuario interactivas</strong>. Hasta ahora, en RA6 construías interfaces de forma <em>imperativa</em> (diciendo al navegador paso a paso: crea un <code>div</code>, añádele esta clase, busca aquel botón, borra este nodo). Con React trabajas de forma <strong>declarativa</strong>:</p>
+        <ul>
+          <li>Tú solo describes <strong>cómo debe verse la pantalla según tus datos</strong> (por ejemplo: <em>"dibuja una tarjeta por cada nota que exista en mi array"</em>).</li>
+          <li>Cuando los datos cambian (añades o borras una nota), <strong>React actualiza el DOM automáticamente</strong> comparando una copia ligera en memoria llamada <em>Virtual DOM</em> y tocando solo lo imprescindible.</li>
+        </ul>
+
+        <h4>B. ¿Qué es Node.js y qué es <code>npm</code>?</h4>
+        <ul>
+          <li><strong>Node.js</strong>: Es un entorno que permite ejecutar JavaScript <strong>fuera del navegador</strong> (directamente en tu ordenador o en un servidor). Aunque React se ejecutará finalmente en el navegador del usuario, necesitamos Node.js en nuestro equipo para ejecutar herramientas de desarrollo como Vite (y más adelante para crear nuestro propio servidor Backend).</li>
+          <li><strong><code>npm</code> (Node Package Manager)</strong>: Es el <strong>gestor de paquetes oficial de Node.js</strong> (viene incluido automáticamente al instalar Node.js). Funciona como una "tienda de librerías" desde la terminal: te permite descargar React, Vite o Express con un comando, gestionar sus versiones en el archivo <code>package.json</code> y ejecutar tareas del proyecto (como <code>npm run dev</code>).</li>
+        </ul>
+
+        <h4>C. ¿Qué es Vite y por qué lo necesitamos?</h4>
+        <p>El navegador solo entiende HTML, CSS y JavaScript estándar: <strong>no entiende archivos <code>.jsx</code> de React ni sabe empaquetar decenas de módulos para producción</strong>. Aquí entra <strong>Vite</strong>:</p>
+        <ul>
+          <li><strong>En desarrollo (<code>npm run dev</code>)</strong>: Levanta un servidor local instantáneo (normalmente en <code>http://localhost:5173</code>), traduce tu código JSX al vuelo para el navegador y actualiza la pantalla en milisegundos cada vez que guardas un archivo (<em>Hot Module Replacement</em> o HMR).</li>
+          <li><strong>En producción (<code>npm run build</code>)</strong>: Compila, agrupa y minifica todo tu proyecto en una carpeta <code>dist/</code> con archivos HTML, CSS y JS puros listos para subir a cualquier servidor web.</li>
+        </ul>
+
+        <table style="width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 0.88rem;">
+          <thead>
+            <tr style="background: var(--bg-surface-2); text-align: left;">
+              <th style="padding: 8px; border: var(--border-subtle);">Herramienta</th>
+              <th style="padding: 8px; border: var(--border-subtle);">¿Qué es?</th>
+              <th style="padding: 8px; border: var(--border-subtle);">¿Para qué la usamos?</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td style="padding: 8px; border: var(--border-subtle); font-weight: 700; color: var(--color-success);">Node.js</td>
+              <td style="padding: 8px; border: var(--border-subtle);">Entorno de ejecución JS</td>
+              <td style="padding: 8px; border: var(--border-subtle);">Ejecutar herramientas de desarrollo (Vite) y nuestro servidor Backend.</td>
+            </tr>
+            <tr>
+              <td style="padding: 8px; border: var(--border-subtle); font-weight: 700; color: var(--color-danger);">npm</td>
+              <td style="padding: 8px; border: var(--border-subtle);">Gestor de paquetes</td>
+              <td style="padding: 8px; border: var(--border-subtle);">Instalar librerías (<code>react</code>, <code>vite</code>, <code>express</code>) y lanzar scripts.</td>
+            </tr>
+            <tr>
+              <td style="padding: 8px; border: var(--border-subtle); font-weight: 700; color: var(--color-cyan);">Vite</td>
+              <td style="padding: 8px; border: var(--border-subtle);">Empaquetador y servidor dev</td>
+              <td style="padding: 8px; border: var(--border-subtle);">Traducir JSX, recargar el navegador al instante y compilar para producción.</td>
+            </tr>
+            <tr>
+              <td style="padding: 8px; border: var(--border-subtle); font-weight: 700; color: var(--color-brand);">React</td>
+              <td style="padding: 8px; border: var(--border-subtle);">Librería de UI</td>
+              <td style="padding: 8px; border: var(--border-subtle);">Construir la interfaz con componentes reutilizables y estado reactivo.</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <h4>D. ¿Cómo instalo <code>npm</code> y React en mi ordenador?</h4>
+        <ol>
+          <li><strong>Instalar Node.js (incluye <code>npm</code>)</strong>: Descarga el instalador oficial de la versión <strong>LTS (Long Term Support)</strong> desde <code>https://nodejs.org</code> y sigue el asistente (Siguiente → Siguiente → Finalizar). No hace falta instalar <code>npm</code> aparte: ya viene dentro de Node.js.</li>
+          <li><strong>Verificar la instalación</strong>: Abre una terminal (PowerShell, CMD o la terminal integrada de VS Code) y ejecuta <code>node -v</code> y <code>npm -v</code>. Si ambos muestran un número de versión (ej: <code>v20.x.x</code> y <code>10.x.x</code>), ¡ya está listo!</li>
+          <li><strong>Instalar React en un proyecto</strong>: ¡Importante! <strong>React no es un programa que se instale en Windows/Mac con un archivo <code>.exe</code></strong>. React es una librería que se instala <em>dentro de cada carpeta de proyecto</em> mediante <code>npm</code> al crear la plantilla con Vite (<code>npm create vite@latest</code> + <code>npm install</code>), guardándose dentro de la carpeta <code>node_modules/</code> del proyecto.</li>
+        </ol>
+
+        <h4>E. ¿Qué es un Componente de React?</h4>
+        <p>Un <strong>componente</strong> es la unidad básica de construcción de cualquier aplicación React. Piensa en ellos como <strong>piezas de LEGO</strong>: una página completa se construye encajando piezas pequeñas e independientes (una cabecera <code>&lt;Header /&gt;</code>, un formulario <code>&lt;FormularioNota /&gt;</code>, cada tarjeta <code>&lt;NotaItem /&gt;</code>).</p>
+        <p>A nivel de código, <strong>un componente de React es simplemente una función de JavaScript</strong> que cumple dos reglas:</p>
+        <ol>
+          <li>Su nombre empieza siempre por <strong>Mayúscula</strong> (ej: <code>function Saludo()</code>).</li>
+          <li>Devuelve un fragmento visual escrito en <strong>JSX</strong> (sintaxis muy parecida a HTML dentro de JavaScript).</li>
+        </ol>
+        <p>Una vez definida esa función, puedes usarla dentro de otro componente exactamente como si hubieras inventado tu propia etiqueta HTML: <code>&lt;Saludo /&gt;</code>.</p>
+      `,
+      callout: {
+        type: 'fp-exam',
+        title: 'Aclaración Clave para Principiantes',
+        text: 'Recuerda siempre esta distinción: <strong>Node.js y npm se instalan una sola vez en tu ordenador</strong>. En cambio, <strong>React y Vite se instalan dentro de cada proyecto</strong> en su carpeta <code>node_modules/</code> (listados en <code>package.json</code>). Por eso, si descargas un proyecto React de GitHub, lo primero que haces es ejecutar <code>npm install</code> para recrear <code>node_modules/</code>.'
+      },
+      examples: [
+        {
+          id: 'ex-react-0-instalacion-y-componente',
+          title: 'Guía Práctica · Comandos de Verificación y tu Primer Componente React',
+          description: 'Comandos exactos para comprobar Node.js/npm en tu terminal y ejemplo mínimo que muestra qué es un componente funcional de React y cómo se reutiliza como una etiqueta propia.',
+          runnable: false,
+          badgeLabel: '💻 Instalación + Concepto Componente',
+          initialCode: `// ============================================================
+// 1. VERIFICAR INSTALACIÓN EN LA TERMINAL (PowerShell / VS Code)
+// ============================================================
+// Tras instalar Node.js LTS desde https://nodejs.org :
+//
+//   node -v    --> Comprueba la versión de Node.js (ej: v20.18.0)
+//   npm -v     --> Comprueba la versión de npm (viene con Node.js)
+//
+// Crear un nuevo proyecto que instala React + Vite automáticamente:
+//
+//   npm create vite@latest app-notas -- --template react
+//   cd app-notas
+//   npm install     --> Descarga React y Vite en la carpeta node_modules/
+//   npm run dev     --> Arranca el servidor local en http://localhost:5173
+
+// ============================================================
+// 2. ¿QUÉ ES UN COMPONENTE DE REACT? (Ejemplo mínimo en JSX)
+// ============================================================
+
+// Un componente es una función JS en Mayúscula que devuelve JSX:
+function TarjetaBienvenida() {
+  return (
+    <div className="tarjeta">
+      <h2>¡Hola desde mi primer componente!</h2>
+      <p>Puedo reutilizar esta pieza tantas veces como quiera.</p>
+    </div>
+  );
+}
+
+// Otro componente (App) puede "encajar" TarjetaBienvenida como si fuera una etiqueta HTML:
+export default function App() {
+  return (
+    <main>
+      <h1>Mi Primera App en React</h1>
+      <TarjetaBienvenida />
+      <TarjetaBienvenida />
+    </main>
+  );
+}`
+        }
+      ]
+    },
+
     {
       id: 'react-1-vite-jsx-componentes',
       title: '1. Proyecto React con Vite, JSX y Primer Componente',
@@ -1160,9 +1292,39 @@ export default function App() {
   ],
 
   // =========================================================================
-  // TEST DE AUTOEVALUACIÓN TEÓRICO-PRÁCTICA (12 PREGUNTAS)
+  // TEST DE AUTOEVALUACIÓN TEÓRICO-PRÁCTICA (14 PREGUNTAS)
   // =========================================================================
   quizzes: [
+    {
+      id: 'quiz-react-0a',
+      topicTag: 'Apartado 0: Node.js, npm y Vite',
+      difficulty: 'Básico',
+      difficultyClass: 'diff-facil',
+      question: 'Para empezar a trabajar con React y Vite en tu ordenador, ¿qué debes instalar primero y cómo se instala React?',
+      options: [
+        'Se descarga un instalador React.exe desde el navegador y no hace falta Node.js.',
+        'Se instala Node.js LTS en el equipo (que incluye npm) y después React y Vite se instalan por proyecto dentro de node_modules mediante npm.',
+        'npm solo existe en sistemas Linux; en Windows hay que copiar los archivos de React manualmente.',
+        'Vite sustituye completamente a Node.js y a npm.'
+      ],
+      correctIndex: 1,
+      explanation: 'Node.js LTS incluye automáticamente el gestor de paquetes npm. Una vez instalado en el equipo, React y Vite se instalan en cada carpeta de proyecto con "npm create vite@latest" y "npm install".'
+    },
+    {
+      id: 'quiz-react-0b',
+      topicTag: 'Apartado 0: ¿Qué es un Componente?',
+      difficulty: 'Básico',
+      difficultyClass: 'diff-facil',
+      question: 'En React moderno, ¿qué es técnicamente un componente y qué regla de nomenclatura debe cumplir obligatoriamente?',
+      options: [
+        'Es un archivo CSS que siempre empieza en minúscula.',
+        'Es una función de JavaScript cuyo nombre empieza por Mayúscula (PascalCase) y que devuelve marcado JSX.',
+        'Es una etiqueta HTML reservada que solo puede usarse una vez en toda la página.',
+        'Es un servidor Node.js que se ejecuta en segundo plano.'
+      ],
+      correctIndex: 1,
+      explanation: 'Un componente de React es una función JS que devuelve JSX y se reutiliza como una etiqueta propia (ej: <NotaItem />). Su nombre debe comenzar por mayúscula para que React lo diferencie de las etiquetas HTML nativas.'
+    },
     {
       id: 'quiz-react-1',
       topicTag: 'Apartado 1: Vite y JSX',
