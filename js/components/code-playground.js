@@ -18,14 +18,18 @@ export class CodePlayground {
    * @param {string} [options.description] - Explicación pedagógica
    * @param {string} [options.domFixture] - Estructura HTML inicial del lienzo interactivo
    * @param {boolean} [options.isVisual] - Indica si el snippet manipula el DOM visualmente
+   * @param {boolean} [options.runnable=true] - Si es false, muestra código de proyecto (Vite/React/Node) en modo lectura y copia
+   * @param {string} [options.badgeLabel] - Etiqueta informativa opcional para bloques de proyecto (ej: '⚛️ Vite + React')
    */
-  constructor({ id, title, initialCode, description, domFixture, isVisual }) {
+  constructor({ id, title, initialCode, description, domFixture, isVisual, runnable = true, badgeLabel = '' }) {
     this.id = id;
     this.title = title;
     this.initialCode = initialCode.trim();
     this.description = description || '';
     this.domFixture = domFixture ? domFixture.trim() : '';
     this.isVisual = Boolean(isVisual || domFixture);
+    this.runnable = runnable !== false;
+    this.badgeLabel = badgeLabel || '';
     this.currentCode = this.initialCode;
     this.editor = null;
   }
@@ -46,15 +50,18 @@ export class CodePlayground {
           <span class="code-snippet-title">${this.title}</span>
         </div>
         <div class="code-runner-actions">
+          ${this.badgeLabel ? `<span class="dom-badge badge-brand" style="background: rgba(255, 255, 255, 0.1); color: #e2edf2; border-color: rgba(255, 255, 255, 0.18);">${this.badgeLabel}</span>` : ''}
           <button class="btn-code-action btn-copy-code" title="Copiar código al portapapeles">
             📋 Copiar
           </button>
-          <button class="btn-code-action btn-reset-code" title="Restablecer código original">
-            🔄 Reset
-          </button>
-          <button class="btn-code-action btn-run-code" title="Ejecutar script en el navegador">
-            ▶ Ejecutar
-          </button>
+          ${this.runnable ? `
+            <button class="btn-code-action btn-reset-code" title="Restablecer código original">
+              🔄 Reset
+            </button>
+            <button class="btn-code-action btn-run-code" title="Ejecutar script en el navegador">
+              ▶ Ejecutar
+            </button>
+          ` : ''}
         </div>
       </div>
 
@@ -120,17 +127,19 @@ export class CodePlayground {
         >${this.initialCode}</textarea>
       </div>
 
-      <div class="code-terminal">
-        <div class="terminal-header">
-          <span>Consola de Salida Virtual (DevTools)</span>
-          <span class="execution-duration" style="font-family: var(--font-code); color: var(--color-cyan);">0.0ms</span>
-        </div>
-        <div class="terminal-entries">
-          <div class="terminal-entry" style="color: var(--text-muted); font-style: italic;">
-            Pulsa en "▶ Ejecutar" para ver la salida por consola aquí...
+      ${this.runnable ? `
+        <div class="code-terminal">
+          <div class="terminal-header">
+            <span>Consola de Salida Virtual (DevTools)</span>
+            <span class="execution-duration" style="font-family: var(--font-code); color: var(--color-cyan);">0.0ms</span>
+          </div>
+          <div class="terminal-entries">
+            <div class="terminal-entry" style="color: var(--text-muted); font-style: italic;">
+              Pulsa en "▶ Ejecutar" para ver la salida por consola aquí...
+            </div>
           </div>
         </div>
-      </div>
+      ` : ''}
     `;
 
     this.bindEvents(wrapper);
@@ -149,6 +158,7 @@ export class CodePlayground {
     if (textarea) {
       this.editor = new CodeEditorWrapper(textarea, {
         initialValue: this.initialCode,
+        readOnly: !this.runnable,
         onChange: (val) => {
           this.currentCode = val;
         }
@@ -213,75 +223,79 @@ export class CodePlayground {
       });
     }
 
-    // Ejecutar código
-    runBtn.addEventListener('click', async (e) => {
-      e.preventDefault();
+    // Ejecutar código (solo si el bloque es ejecutable en navegador)
+    if (runBtn && terminalEntries && durationEl) {
+      runBtn.addEventListener('click', async (e) => {
+        e.preventDefault();
 
-      // Si el usuario estaba visualizando el HTML inicial, conmutamos a la vista renderizada para apreciar los cambios
-      if (this.domFixture && htmlSourceEl && htmlSourceEl.style.display !== 'none') {
-        switchView('rendered');
-      }
+        // Si el usuario estaba visualizando el HTML inicial, conmutamos a la vista renderizada para apreciar los cambios
+        if (this.domFixture && htmlSourceEl && htmlSourceEl.style.display !== 'none') {
+          switchView('rendered');
+        }
 
-      runBtn.disabled = true;
-      runBtn.textContent = '⏳ Ejecutando...';
+        runBtn.disabled = true;
+        runBtn.textContent = '⏳ Ejecutando...';
 
-      const codeToRun = this.editor ? this.editor.getValue() : this.currentCode;
+        const codeToRun = this.editor ? this.editor.getValue() : this.currentCode;
 
-      terminalEntries.innerHTML = `
-        <div class="terminal-entry" style="color: var(--text-muted);">
-          <span class="entry-prefix">»</span> Ejecutando script en entorno cliente...
-        </div>
-      `;
-
-      const result = await CodeRunner.execute(codeToRun);
-
-      durationEl.textContent = `${result.durationMs}ms`;
-      terminalEntries.innerHTML = '';
-
-      if (result.logs.length === 0 && !result.error) {
         terminalEntries.innerHTML = `
-          <div class="terminal-entry" style="color: var(--color-success);">
-            <span class="entry-prefix">✓</span> El código se ejecutó sin errores pero no generó llamadas a console.log.
+          <div class="terminal-entry" style="color: var(--text-muted);">
+            <span class="entry-prefix">»</span> Ejecutando script en entorno cliente...
           </div>
         `;
-      } else {
-        result.logs.forEach(log => {
-          const entryEl = document.createElement('div');
-          entryEl.className = 'terminal-entry';
 
-          if (log.type === 'error') {
-            entryEl.innerHTML = `<span class="entry-prefix" style="color: var(--color-danger);">✕</span> <span class="entry-error">${this.escapeHtml(log.content)}</span>`;
-          } else if (log.type === 'warn') {
-            entryEl.innerHTML = `<span class="entry-prefix" style="color: var(--color-warning);">⚠</span> <span class="entry-warn">${this.escapeHtml(log.content)}</span>`;
-          } else if (log.type === 'table') {
-            entryEl.innerHTML = `<div class="entry-table"><pre>${this.escapeHtml(log.content)}</pre></div>`;
-          } else {
-            entryEl.innerHTML = `<span class="entry-prefix">»</span> <span class="entry-log">${this.escapeHtml(log.content)}</span>`;
-          }
+        const result = await CodeRunner.execute(codeToRun);
 
-          terminalEntries.appendChild(entryEl);
-        });
-      }
+        durationEl.textContent = `${result.durationMs}ms`;
+        terminalEntries.innerHTML = '';
 
-      runBtn.disabled = false;
-      runBtn.textContent = '▶ Ejecutar';
+        if (result.logs.length === 0 && !result.error) {
+          terminalEntries.innerHTML = `
+            <div class="terminal-entry" style="color: var(--color-success);">
+              <span class="entry-prefix">✓</span> El código se ejecutó sin errores pero no generó llamadas a console.log.
+            </div>
+          `;
+        } else {
+          result.logs.forEach(log => {
+            const entryEl = document.createElement('div');
+            entryEl.className = 'terminal-entry';
 
-      // Registrar progreso
-      appStore.recordSnippetExecution(this.id);
-    });
+            if (log.type === 'error') {
+              entryEl.innerHTML = `<span class="entry-prefix" style="color: var(--color-danger);">✕</span> <span class="entry-error">${this.escapeHtml(log.content)}</span>`;
+            } else if (log.type === 'warn') {
+              entryEl.innerHTML = `<span class="entry-prefix" style="color: var(--color-warning);">⚠</span> <span class="entry-warn">${this.escapeHtml(log.content)}</span>`;
+            } else if (log.type === 'table') {
+              entryEl.innerHTML = `<div class="entry-table"><pre>${this.escapeHtml(log.content)}</pre></div>`;
+            } else {
+              entryEl.innerHTML = `<span class="entry-prefix">»</span> <span class="entry-log">${this.escapeHtml(log.content)}</span>`;
+            }
+
+            terminalEntries.appendChild(entryEl);
+          });
+        }
+
+        runBtn.disabled = false;
+        runBtn.textContent = '▶ Ejecutar';
+
+        // Registrar progreso
+        appStore.recordSnippetExecution(this.id);
+      });
+    }
 
     // Copiar al portapapeles
-    copyBtn.addEventListener('click', async () => {
-      try {
-        const codeToCopy = this.editor ? this.editor.getValue() : this.currentCode;
-        await navigator.clipboard.writeText(codeToCopy);
-        const originalText = copyBtn.textContent;
-        copyBtn.textContent = '✓ Copiado';
-        setTimeout(() => { copyBtn.textContent = originalText; }, 1800);
-      } catch (err) {
-        copyBtn.textContent = 'Err al copiar';
-      }
-    });
+    if (copyBtn) {
+      copyBtn.addEventListener('click', async () => {
+        try {
+          const codeToCopy = this.editor ? this.editor.getValue() : this.currentCode;
+          await navigator.clipboard.writeText(codeToCopy);
+          const originalText = copyBtn.textContent;
+          copyBtn.textContent = '✓ Copiado';
+          setTimeout(() => { copyBtn.textContent = originalText; }, 1800);
+        } catch (err) {
+          copyBtn.textContent = 'Err al copiar';
+        }
+      });
+    }
 
     // Resetear lienzo HTML del DOM si existe
     const resetDomBtn = wrapper.querySelector(`#btn-reset-dom-${this.id}`);
@@ -292,21 +306,27 @@ export class CodePlayground {
     }
 
     // Resetear código inicial
-    resetBtn.addEventListener('click', () => {
-      if (this.editor) {
-        this.editor.setValue(this.initialCode);
-      }
-      this.currentCode = this.initialCode;
-      if (canvasEl && this.domFixture) {
-        canvasEl.innerHTML = this.domFixture;
-      }
-      terminalEntries.innerHTML = `
-        <div class="terminal-entry" style="color: var(--text-muted); font-style: italic;">
-          Código y lienzo HTML restaurados a los valores originales.
-        </div>
-      `;
-      durationEl.textContent = '0.0ms';
-    });
+    if (resetBtn) {
+      resetBtn.addEventListener('click', () => {
+        if (this.editor) {
+          this.editor.setValue(this.initialCode);
+        }
+        this.currentCode = this.initialCode;
+        if (canvasEl && this.domFixture) {
+          canvasEl.innerHTML = this.domFixture;
+        }
+        if (terminalEntries) {
+          terminalEntries.innerHTML = `
+            <div class="terminal-entry" style="color: var(--text-muted); font-style: italic;">
+              Código y lienzo HTML restaurados a los valores originales.
+            </div>
+          `;
+        }
+        if (durationEl) {
+          durationEl.textContent = '0.0ms';
+        }
+      });
+    }
   }
 
   escapeHtml(str) {

@@ -10,6 +10,7 @@ import { RA3_CONTENT } from './ra3-content.js';
 import { RA4_CONTENT } from './ra4-content.js';
 import { RA5_CONTENT } from './ra5-content.js';
 import { RA6_CONTENT } from './ra6-content.js';
+import { REACT_CONTENT } from './react-content.js';
 
 export const RA_CONTENT_REGISTRY = {
   ra1: RA1_CONTENT,
@@ -17,7 +18,8 @@ export const RA_CONTENT_REGISTRY = {
   ra3: RA3_CONTENT,
   ra4: RA4_CONTENT,
   ra5: RA5_CONTENT,
-  ra6: RA6_CONTENT
+  ra6: RA6_CONTENT,
+  react: REACT_CONTENT
 };
 
 /**

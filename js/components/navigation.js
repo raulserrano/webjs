@@ -50,28 +50,15 @@ export class NavigationComponent {
       <nav class="sidebar-nav">
         <div class="nav-section-title">Resultados de Aprendizaje</div>
         <div class="ra-nav-list" id="ra-nav-items-container">
-          ${CURRICULUM_DATA.map(ra => {
-      const isActive = state.activeRaId === ra.id;
-      const badge = this.getBadgeInfo(ra, isActive);
-
-      return `
-              <button 
-                class="ra-nav-item ${isActive ? 'active' : ''}" 
-                data-ra-id="${ra.id}"
-                aria-current="${isActive ? 'true' : 'false'}"
-              >
-                <div class="ra-nav-badge">${ra.code}</div>
-                <div class="ra-nav-content">
-                  <div class="ra-nav-title" title="${ra.title}">${ra.title}</div>
-                  <div class="ra-nav-meta">
-                    <span class="status-pill ${badge.className}">${badge.label}</span>
-                    <span style="font-size: 0.68rem; color: var(--text-muted);">${ra.durationHours}h</span>
-                  </div>
-                </div>
-              </button>
-            `;
-    }).join('')}
+          ${this.renderNavItems(CURRICULUM_DATA.filter(ra => !ra.isExtra), state)}
         </div>
+
+        ${CURRICULUM_DATA.some(ra => ra.isExtra) ? `
+          <div class="nav-section-title" style="margin-top: 16px;">Ampliación · Frameworks</div>
+          <div class="ra-nav-list" id="extra-nav-items-container">
+            ${this.renderNavItems(CURRICULUM_DATA.filter(ra => ra.isExtra), state)}
+          </div>
+        ` : ''}
       </nav>
 
       <div class="sidebar-footer">
@@ -79,6 +66,30 @@ export class NavigationComponent {
         <span style="color: var(--color-cyan); font-family: var(--font-code);">RD 686/2010</span>
       </div>
     `;
+  }
+
+  renderNavItems(items, state) {
+    return items.map(ra => {
+      const isActive = state.activeRaId === ra.id;
+      const badge = this.getBadgeInfo(ra, isActive);
+
+      return `
+        <button 
+          class="ra-nav-item ${isActive ? 'active' : ''}" 
+          data-ra-id="${ra.id}"
+          aria-current="${isActive ? 'true' : 'false'}"
+        >
+          <div class="ra-nav-badge">${ra.code}</div>
+          <div class="ra-nav-content">
+            <div class="ra-nav-title" title="${ra.title}">${ra.title}</div>
+            <div class="ra-nav-meta">
+              <span class="status-pill ${badge.className}">${badge.label}</span>
+              <span style="font-size: 0.68rem; color: var(--text-muted);">${ra.durationHours}h</span>
+            </div>
+          </div>
+        </button>
+      `;
+    }).join('');
   }
 
   getBadgeInfo(ra, isActive) {

@@ -147,6 +147,9 @@ class App {
           <button class="btn-code-action btn-run-code" id="btn-to-ra6" style="padding: 10px 20px; font-size: 0.9rem; background: var(--bg-surface-2); color: var(--text-primary); border: var(--border-subtle);">
             → RA6: Manipulación del DOM
           </button>
+          <button class="btn-code-action btn-run-code" id="btn-to-react" style="padding: 10px 20px; font-size: 0.9rem; background: var(--color-brand); color: #fff;">
+            → Introducción a React (Vite)
+          </button>
           <button class="btn-code-action" id="btn-view-roadmap" style="padding: 10px 20px; font-size: 0.9rem;">
             Ver Mapa Global de RAs
           </button>
@@ -176,6 +179,11 @@ class App {
 
     document.getElementById('btn-to-ra6')?.addEventListener('click', () => {
       appStore.setActiveRa('ra6');
+      appStore.setActiveTab('theory');
+    });
+
+    document.getElementById('btn-to-react')?.addEventListener('click', () => {
+      appStore.setActiveRa('react');
       appStore.setActiveTab('theory');
     });
 

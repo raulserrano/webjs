@@ -22,9 +22,9 @@ export class ProgressHeaderComponent {
       <div class="ra-hero-card">
         <div class="ra-hero-header">
           <span class="ra-code-badge">${activeRa.code}</span>
-          <span class="ra-official-badge">Módulo 0612 · DAW</span>
+          <span class="ra-official-badge">${activeRa.isExtra ? 'Ampliación · Frameworks' : 'Módulo 0612 · DAW'}</span>
           <span style="font-size: 0.8rem; color: var(--color-cyan); font-family: var(--font-code); font-weight: 600;">
-            ${activeRa.durationHours} Horas Lectivas Oficiales
+            ${activeRa.durationHours} Horas Lectivas${activeRa.isExtra ? ' Estimadas' : ' Oficiales'}
           </span>
         </div>
 
@@ -33,7 +33,7 @@ export class ProgressHeaderComponent {
 
         <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px;">
           <button class="criterios-toggle-btn" id="btn-toggle-criterios">
-            📜 Ver Criterios de Evaluación Oficiales (${activeRa.criteria.length}) ▾
+            📜 ${activeRa.isExtra ? `Ver Objetivos del Módulo (${activeRa.criteria.length})` : `Ver Criterios de Evaluación Oficiales (${activeRa.criteria.length})`} ▾
           </button>
 
           <div class="stats-pill-group">
@@ -61,7 +61,7 @@ export class ProgressHeaderComponent {
 
         <div class="criterios-box" id="criterios-box">
           <div style="font-size: 0.85rem; font-weight: 700; color: var(--text-primary); margin-bottom: 8px;">
-            Criterios de Evaluación Oficiales del BOE (Real Decreto 686/2010):
+            ${activeRa.isExtra ? 'Objetivos y Contenidos de la Unidad (React + Vite + Node.js):' : 'Criterios de Evaluación Oficiales del BOE (Real Decreto 686/2010):'}
           </div>
           <ul class="criterios-list">
             ${activeRa.criteria.map(c => `
@@ -119,15 +119,18 @@ export class ProgressHeaderComponent {
   }
 
   bindEvents() {
-    // Toggle de criterios del BOE
+    // Toggle de criterios del BOE / Objetivos del módulo
     const toggleBtn = this.container.querySelector('#btn-toggle-criterios');
     const criteriosBox = this.container.querySelector('#criterios-box');
     if (toggleBtn && criteriosBox) {
+      const state = appStore.getState();
+      const activeRa = CURRICULUM_DATA.find(r => r.id === state.activeRaId) || CURRICULUM_DATA[1];
+      const labelBase = activeRa.isExtra ? 'Objetivos del Módulo' : 'Criterios de Evaluación Oficiales';
       toggleBtn.addEventListener('click', () => {
         const isOpen = criteriosBox.classList.toggle('open');
-        toggleBtn.innerHTML = isOpen 
-          ? '📜 Ocultar Criterios de Evaluación Oficiales ▴' 
-          : `📜 Ver Criterios de Evaluación Oficiales ▾`;
+        toggleBtn.innerHTML = isOpen
+          ? `📜 Ocultar ${labelBase} ▴`
+          : `📜 Ver ${labelBase} (${activeRa.criteria.length}) ▾`;
       });
     }
 

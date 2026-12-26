@@ -189,5 +189,31 @@ export const CURRICULUM_DATA = [
       'Promesas, async / await y try / catch',
       'Serialización y parseo de JSON'
     ]
+  },
+  {
+    id: 'react',
+    code: 'REACT',
+    isExtra: true,
+    title: 'Introducción a React (Vite + Node.js)',
+    shortTitle: 'React con Vite',
+    description: 'Construcción progresiva de una Aplicación de Notas con React y Vite: componentes, props, hooks esenciales (useState, useRef, useEffect, useMemo), consumo de API JSON pública e integración con un backend proxy en Node.js.',
+    status: 'available',
+    durationHours: 12,
+    criteria: [
+      '1) Creación y estructura de proyectos React con el empaquetador Vite y sintaxis JSX.',
+      '2) Descomposición en componentes reutilizables, props, renderizado de listas con map() y prop key.',
+      '3) Gestión de estado reactivo e inmutable con useState y comunicación mediante callbacks.',
+      '4) Formularios controlados, estado derivado (buscador y filtros) y referencias DOM con useRef.',
+      '5) Efectos secundarios con useEffect, persistencia en localStorage y optimización con useMemo.',
+      '6) Consumo asíncrono de una API pública JSON (JSONPlaceholder) con useEffect, fetch y AbortController.',
+      '7) Creación de un servidor Backend en Node.js (Express) que consulta la API pública y adapta el JSON.',
+      '8) Refactorización del cliente React + proxy de Vite para realizar peticiones al Backend Node.js.'
+    ],
+    topicsSummary: [
+      'Arranque con Vite, JSX y arquitectura por componentes',
+      'App de Notas progresiva: Props, useState, useRef y filtros',
+      'Hooks avanzados: useEffect (localStorage + API JSON) y useMemo',
+      'Backend proxy en Node.js y conexión Full-Stack desde React'
+    ]
   }
 ];

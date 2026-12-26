@@ -80,7 +80,7 @@ export class TopicViewComponent {
 
       const examplesContainer = card.querySelector(`#examples-container-${topic.id}`);
 
-      // Insertar los playgrounds de código interactivos
+      // Insertar los playgrounds de código interactivos o de proyecto
       topic.examples.forEach(ex => {
         const playground = new CodePlayground({
           id: ex.id,
@@ -88,7 +88,9 @@ export class TopicViewComponent {
           initialCode: ex.initialCode,
           description: ex.description,
           domFixture: ex.domFixture,
-          isVisual: ex.isVisual
+          isVisual: ex.isVisual,
+          runnable: ex.runnable,
+          badgeLabel: ex.badgeLabel
         });
 
         this.playgrounds.push(playground);
